@@ -35,7 +35,7 @@
 - **Newsletter broadcast** — one click emails subscribers about a new writing (Resend)
 
 ### Craft details
-- **8 paper-like themes** (Cream, Moonlit Ink, Blush, Lavender, Matcha, Honeyed Paper, Deep Ocean, Sakura Night) + day/night toggle — applied pre-hydration so there is no theme flash
+- **7 paper-like themes** (Cream, Moonlit Ink, Bordeaux Bloom, Mulberry Reverie, Matcha, Coffeehouse Ink, Jelly Drift) + day/night toggle — applied pre-hydration so there is no theme flash
 - Announcement bar, page transitions, scroll reveals, cursor dot trail, a hanging music charm, scroll progress bar — all transform-only, `prefers-reduced-motion` respected throughout
 - Dark-mode-first emoji/typography guardrails; mobile layouts tighten without losing the timeline/slideshow feel
 

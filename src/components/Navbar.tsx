@@ -39,6 +39,11 @@ export default function Navbar() {
   const { theme, setTheme, themes, toggleDark, isDark } = useTheme();
   const { openSearch } = useSearch();
 
+  // The day/night shortcut shows the current theme's own mark and names the
+  // theme it will switch to (Coffeehouse Ink <-> Mulberry Reverie).
+  const currentTheme = themes.find((t) => t.id === theme);
+  const nextTheme = themes.find((t) => t.id === (currentTheme?.kind === "dark" ? "coffee" : "mulberry"));
+
   const [menuOpen, setMenuOpen] = useState(false);
   const [themesOpen, setThemesOpen] = useState(false);
 
@@ -140,12 +145,12 @@ export default function Navbar() {
           <MotionButton
             type="button"
             onClick={toggleDark}
-            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-            title={isDark ? "Light mode" : "Dark mode"}
+            aria-label={`Switch to ${nextTheme?.name ?? "another theme"}`}
+            title={`Switch to ${nextTheme?.name ?? "another theme"}`}
             className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-color)] bg-[var(--bg-card)]/70 text-[15px] shadow-sm backdrop-blur-md transition-all duration-300 hover:-translate-y-px hover:rotate-12 hover:border-[var(--accent)] hover:text-[var(--accent)]"
             whileHover={{ scale: 1.1, rotate: 15 }}
           >
-            <span key={isDark ? "sun" : "moon"} className="animate-fadeIn">{isDark ? "☼" : "☾"}</span>
+            <span key={theme} className="animate-fadeIn">{currentTheme?.icon ?? "✦"}</span>
           </MotionButton>
         </div>
 
@@ -162,10 +167,10 @@ export default function Navbar() {
           <button
             type="button"
             onClick={toggleDark}
-            aria-label="Toggle dark mode"
+            aria-label={`Switch to ${nextTheme?.name ?? "another theme"}`}
             className="flex h-9 w-9 items-center justify-center rounded-full text-[15px] touch-manipulation"
           >
-            {isDark ? "☼" : "☾"}
+            <span key={theme} className="animate-fadeIn">{currentTheme?.icon ?? "✦"}</span>
           </button>
           <button
             type="button"

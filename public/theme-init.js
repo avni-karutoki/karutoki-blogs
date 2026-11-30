@@ -6,7 +6,7 @@
   document.documentElement.classList.add("js");
   try {
     var saved = localStorage.getItem("karutoki-theme");
-    var valid = ["cream", "moonlit", "blush", "lavender", "matcha", "honey", "coffee", "jelly"];
+    var valid = ["cream", "moonlit", "bordeaux", "mulberry", "matcha", "coffee", "jelly"];
     /* First visit (nothing saved) opens on Coffeehouse Ink. Once the visitor
        picks a theme themselves it persists in localStorage and wins. */
     var theme = valid.indexOf(saved) !== -1 ? saved : "coffee";

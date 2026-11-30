@@ -5,10 +5,9 @@ import React, { createContext, useCallback, useContext, useEffect, useState } fr
 export type Theme =
   | "cream"
   | "moonlit"
-  | "blush"
-  | "lavender"
+  | "bordeaux"
+  | "mulberry"
   | "matcha"
-  | "honey"
   | "coffee"
   | "jelly";
 
@@ -31,10 +30,9 @@ interface ThemeContextType {
 const THEMES: ThemeMeta[] = [
   { id: "cream", name: "Karutoki Cream", icon: "☼", previewColor: "#F4EFE3", kind: "light" },
   { id: "moonlit", name: "Moonlit Ink", icon: "☾", previewColor: "#141118", kind: "dark" },
-  { id: "blush", name: "Blush Letter", icon: "✿", previewColor: "#FDF4F5", kind: "light" },
-  { id: "lavender", name: "Lavender Dusk", icon: "✦", previewColor: "#F4F0F8", kind: "light" },
+  { id: "bordeaux", name: "Bordeaux Bloom", icon: "❀", previewColor: "#f9e9ed", kind: "light" },
+  { id: "mulberry", name: "Mulberry Reverie", icon: "❧", previewColor: "#3a1723", kind: "dark" },
   { id: "matcha", name: "Matcha Calm", icon: "🍃", previewColor: "#EDF2E1", kind: "light" },
-  { id: "honey", name: "Honeyed Paper", icon: "🐝", previewColor: "#FAF0DC", kind: "light" },
   { id: "coffee", name: "Coffeehouse Ink", icon: "☕", previewColor: "#e9dcc7", kind: "light" },
   { id: "jelly", name: "Jelly Drift", icon: "🎐", previewColor: "#c9a3e8", kind: "dark" },
 ];
@@ -92,7 +90,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     () =>
       setThemeState((prev) => {
         const kind = THEMES.find((t) => t.id === prev)?.kind ?? "light";
-        return kind === "dark" ? "cream" : "moonlit";
+        // The day/night button is a quick switch between the site's two
+        // signature looks: warm Coffeehouse Ink by day, Mulberry Reverie
+        // (burgundy) by night. Any other theme toggles into its matching pair.
+        return kind === "dark" ? "coffee" : "mulberry";
       }),
     []
   );
