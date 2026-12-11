@@ -20,6 +20,14 @@
       document.documentElement.setAttribute("data-reading-size", size);
     }
   } catch (e) {}
+  /* Quiet mode: hides the cursor trail, music charm, intro splash and other
+     ambient motion. Set before paint so nothing flashes on first load. */
+  try {
+    if (localStorage.getItem("karutoki-quiet") === "true") {
+      document.documentElement.setAttribute("data-quiet", "true");
+      document.documentElement.classList.add("intro-skip");
+    }
+  } catch (e) {}
   /* Intro splash: play only once per session. Flagged before paint so
      returning visitors never even glimpse the overlay. */
   try {

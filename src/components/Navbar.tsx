@@ -46,6 +46,29 @@ export default function Navbar() {
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [themesOpen, setThemesOpen] = useState(false);
+  const [quiet, setQuiet] = useState(false);
+
+  // Quiet mode is applied before paint by theme-init.js; sync the control after
+  // mount and keep it in step when toggled from anywhere else.
+  useEffect(() => {
+    const sync = () => setQuiet(document.documentElement.dataset.quiet === "true");
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    sync();
+    window.addEventListener("karutoki:quiet", sync);
+    return () => window.removeEventListener("karutoki:quiet", sync);
+  }, []);
+
+  function toggleQuiet() {
+    const next = !quiet;
+    document.documentElement.dataset.quiet = String(next);
+    try {
+      localStorage.setItem("karutoki-quiet", String(next));
+    } catch {
+      /* storage blocked — the mode still applies for this visit */
+    }
+    setQuiet(next);
+    window.dispatchEvent(new CustomEvent("karutoki:quiet"));
+  }
 
   // Close the mobile menu with Escape and lock page scroll while it is open.
   useEffect(() => {
@@ -152,6 +175,18 @@ export default function Navbar() {
           >
             <span key={theme} className="animate-fadeIn">{currentTheme?.icon ?? "✦"}</span>
           </MotionButton>
+
+          <MotionButton
+            type="button"
+            onClick={toggleQuiet}
+            aria-pressed={quiet}
+            aria-label={quiet ? "Turn off quiet mode" : "Turn on quiet mode"}
+            title={quiet ? "Quiet mode on — click for ambient motion" : "Quiet mode — hide ambient motion"}
+            className={`flex h-10 w-10 items-center justify-center rounded-full border bg-[var(--bg-card)]/70 text-[15px] shadow-sm backdrop-blur-md transition-all duration-300 hover:-translate-y-px hover:border-[var(--accent)] hover:text-[var(--accent)] ${quiet ? "border-[var(--accent)] text-[var(--accent)]" : "border-[var(--border-color)] text-[var(--text-muted)]"}`}
+            whileHover={{ scale: 1.1 }}
+          >
+            <span aria-hidden>{quiet ? "◌" : "✧"}</span>
+          </MotionButton>
         </div>
 
         {/* Mobile */}
@@ -171,6 +206,15 @@ export default function Navbar() {
             className="flex h-9 w-9 items-center justify-center rounded-full text-[15px] touch-manipulation"
           >
             <span key={theme} className="animate-fadeIn">{currentTheme?.icon ?? "✦"}</span>
+          </button>
+          <button
+            type="button"
+            onClick={toggleQuiet}
+            aria-pressed={quiet}
+            aria-label={quiet ? "Turn off quiet mode" : "Turn on quiet mode"}
+            className={`flex h-9 w-9 items-center justify-center rounded-full text-[15px] touch-manipulation ${quiet ? "text-[var(--accent)]" : "text-[var(--text-muted)]"}`}
+          >
+            <span aria-hidden>{quiet ? "◌" : "✧"}</span>
           </button>
           <button
             type="button"

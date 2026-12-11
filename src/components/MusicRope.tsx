@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /**
  * Replacement for the HangingMelody popup.
@@ -23,6 +23,18 @@ export default function MusicRope() {
   const [playing, setPlaying] = useState(false);
   const [missing, setMissing] = useState(false);
   const [showHint, setShowHint] = useState(false);
+
+  // Quiet mode stops playback so hiding the charm never leaves sound running.
+  useEffect(() => {
+    const stopIfQuiet = () => {
+      if (document.documentElement.dataset.quiet !== "true") return;
+      audioRef.current?.pause();
+      setPlaying(false);
+    };
+    stopIfQuiet();
+    window.addEventListener("karutoki:quiet", stopIfQuiet);
+    return () => window.removeEventListener("karutoki:quiet", stopIfQuiet);
+  }, []);
 
   const attachAudio = (el: HTMLAudioElement | null) => {
     audioRef.current = el;

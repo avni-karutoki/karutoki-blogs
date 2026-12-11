@@ -96,14 +96,17 @@ export default function CursorDog() {
     const hoverQuery = window.matchMedia("(hover: none)");
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     const check = () => {
-      setEnabled(!hoverQuery.matches && !motionQuery.matches && window.innerWidth >= 768);
+      const quiet = document.documentElement.dataset.quiet === "true";
+      setEnabled(!quiet && !hoverQuery.matches && !motionQuery.matches && window.innerWidth >= 768);
     };
     check();
     window.addEventListener("resize", check);
+    window.addEventListener("karutoki:quiet", check);
     hoverQuery.addEventListener?.("change", check);
     motionQuery.addEventListener?.("change", check);
     return () => {
       window.removeEventListener("resize", check);
+      window.removeEventListener("karutoki:quiet", check);
       hoverQuery.removeEventListener?.("change", check);
       motionQuery.removeEventListener?.("change", check);
     };

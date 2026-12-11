@@ -3582,3 +3582,15 @@ html:not(.js) .intro-splash {
     animation: none !important;
   }
 }
+
+/* ————— Quiet mode —————
+   Hides the ambient/playful layers for readers who want a calm, professional
+   reading surface. Applied pre-hydration via html[data-quiet] by theme-init.js. */
+html[data-quiet="true"] .paw-trail-dot,
+html[data-quiet="true"] .hanging-melody,
+html[data-quiet="true"] .intro-splash,
+html[data-quiet="true"] .letter-note,
+html[data-quiet="true"] .twinkle,
+html[data-quiet="true"] .marquee-shine {
+  display: none !important;
+}
