@@ -29,6 +29,8 @@ export default function IntroSplash() {
     // Skips resolved before paint by theme-init (html.intro-skip) or CSS —
     // this is just the cleanup pass so the overlay really unmounts.
     if (html.classList.contains("intro-skip")) {
+      // Skip state is decided before paint; unmount the overlay once mounted.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setDone(true);
       return;
     }

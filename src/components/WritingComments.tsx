@@ -19,14 +19,6 @@ function heartKey(id: string) {
   return `karutoki-comment-heart-${id}`;
 }
 
-function wasHearted(id: string): boolean {
-  try {
-    return localStorage.getItem(heartKey(id)) === "1";
-  } catch {
-    return false;
-  }
-}
-
 /* Relative timestamp ("just now", "3 days ago", … after that a short date). */
 function relTime(iso: string): string {
   const then = new Date(iso).getTime();
@@ -66,6 +58,8 @@ export default function WritingComments({ postId }: { postId: string }) {
         const k = localStorage.key(i);
         if (k?.startsWith("karutoki-comment-heart-")) ids.push(k.slice("karutoki-comment-heart-".length));
       }
+      // localStorage hearts hydrate once after mount.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setHeartedIds(new Set(ids));
     } catch {
       /* ignore */
@@ -97,6 +91,8 @@ export default function WritingComments({ postId }: { postId: string }) {
   useEffect(() => {
     try {
       const saved = localStorage.getItem(NAME_KEY);
+      // Remembered name hydrates once after mount.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       if (saved) setName(saved);
     } catch {
       /* storage blocked — fine */
@@ -110,31 +106,21 @@ export default function WritingComments({ postId }: { postId: string }) {
     (async () => {
       try {
         const supabase = createClient();
-        // First attempt includes hearts; if the column isn't there yet,
-        // fall back to plain fetch so the thread still loads.
-        const base =
-          "id, post_id, parent_id, author_name, content, created_at";
-        let raw: CommentRow[] = [];
-        const fullRes = await supabase
+        // `likes` is optional (migrate-comment-hearts.sql). Asking for it by
+        // name makes PostgREST return a 400 when the migration hasn't run,
+        // which shows up as a console error even though the fallback worked.
+        // Selecting * returns whichever columns exist without that error.
+        const { data, error } = await supabase
           .from("comments")
-          .select(`${base}, likes`)
+          .select("*")
           .eq("post_id", postId)
           .order("created_at", { ascending: true });
-        if (fullRes.error || !fullRes.data) {
-          const plainRes = await supabase
-            .from("comments")
-            .select(base)
-            .eq("post_id", postId)
-            .order("created_at", { ascending: true });
-          if (plainRes.error) {
-            if (alive) setUnavailable(true);
-            return;
-          }
-          raw = (plainRes.data as unknown as CommentRow[]) || [];
-        } else {
-          raw = (fullRes.data as unknown as CommentRow[]) || [];
+        if (error || !data) {
+          if (alive) setUnavailable(true);
+          return;
         }
         if (!alive) return;
+        const raw = data as unknown as CommentRow[];
         setComments(raw);
         setHeartsAvailable(raw.some((r) => typeof r.likes === "number"));
       } catch {
@@ -271,6 +257,7 @@ export default function WritingComments({ postId }: { postId: string }) {
         onChange={(e) => rememberName(e.target.value)}
         maxLength={40}
         placeholder="Your name (optional)"
+        aria-label="Your name (optional)"
         className="field-box font-sans text-sm"
       />
       <textarea
@@ -280,6 +267,7 @@ export default function WritingComments({ postId }: { postId: string }) {
         maxLength={1000}
         rows={3}
         placeholder={replyTo ? `Add a reply…` : "Leave a thought on this page…"}
+        aria-label={replyTo ? "Add a reply" : "Leave a thought on this page"}
         className="field-box mt-3 font-serif text-[1.05rem] leading-relaxed"
       />
       <div className="mt-3 flex items-center justify-between gap-3">

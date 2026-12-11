@@ -39,6 +39,8 @@ function useReveal(once: boolean, rootMargin: string) {
     const el = ref.current;
     if (!el) return;
     if (typeof IntersectionObserver === "undefined") {
+      // Fallback for browsers without IntersectionObserver: show content once.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setRevealed(true);
       return;
     }

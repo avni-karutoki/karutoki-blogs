@@ -73,6 +73,8 @@ export default function NewPostPage() {
   useEffect(() => {
     const draft = loadDraft();
     if (draft) {
+      // Autosaved draft lives in localStorage — one-time hydration on mount.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setTitle(draft.title ?? "");
       setExcerpt(draft.excerpt ?? "");
       setContent(draft.content ?? "");

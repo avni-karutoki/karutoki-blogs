@@ -37,6 +37,8 @@ export default function LikeButton({
   const [bursts, setBursts] = useState<number[]>([]);
 
   useEffect(() => {
+    // localStorage can only be read after mount; one-time hydration, no cascade.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setLiked(wasLiked(slug));
   }, [slug]);
 

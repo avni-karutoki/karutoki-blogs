@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, type HTMLMotionProps } from "framer-motion";
+import { motion, type HTMLMotionProps, type TargetAndTransition } from "framer-motion";
 import NextLink from "next/link";
 import { forwardRef, useEffect, useRef, useState, type Ref } from "react";
 import { flattenChildren } from "@/lib/flatten-children";
@@ -41,7 +41,7 @@ type CleanSpanProps = Omit<
 >;
 
 /** Button with press/tap animation */
-export const MotionButton = forwardRef<HTMLButtonElement, CleanButtonProps & { whileTap?: any; whileHover?: any }>(
+export const MotionButton = forwardRef<HTMLButtonElement, CleanButtonProps & { whileTap?: TargetAndTransition; whileHover?: TargetAndTransition }>(
   ({ children, className = "", whileTap, whileHover, ...props }, ref) => (
     <motion.button
       ref={ref}
@@ -62,7 +62,7 @@ MotionButton.displayName = "MotionButton";
  *  Internal links render as next/link (client-side navigation — music and
  *  player state survive page changes); external, mailto:, anchor and
  *  target="_blank" links stay ordinary anchors. */
-export const MotionLink = forwardRef<HTMLAnchorElement, CleanAnchorProps & { whileTap?: any; whileHover?: any }>(
+export const MotionLink = forwardRef<HTMLAnchorElement, CleanAnchorProps & { whileTap?: TargetAndTransition; whileHover?: TargetAndTransition }>(
   ({ children, className = "", whileTap, whileHover, href, target, ...props }, ref) => {
     const internal =
       typeof href === "string" &&
@@ -93,7 +93,7 @@ MotionLink.displayName = "MotionLink";
 /** Card with hover lift and shadow */
 interface MotionCardProps extends CleanDivProps {
   lift?: number;
-  whileHover?: any;
+  whileHover?: TargetAndTransition;
 }
 
 export const MotionCard = forwardRef<HTMLDivElement, MotionCardProps>(
@@ -116,7 +116,7 @@ export const MotionCard = forwardRef<HTMLDivElement, MotionCardProps>(
 MotionCard.displayName = "MotionCard";
 
 /** Input with focus animation */
-export const MotionInput = forwardRef<HTMLInputElement, CleanInputProps & { whileFocus?: any }>(
+export const MotionInput = forwardRef<HTMLInputElement, CleanInputProps & { whileFocus?: TargetAndTransition }>(
   ({ className = "", whileFocus, ...props }, ref) => (
     <motion.input
       ref={ref}
@@ -131,7 +131,7 @@ export const MotionInput = forwardRef<HTMLInputElement, CleanInputProps & { whil
 MotionInput.displayName = "MotionInput";
 
 /** Textarea with focus animation */
-export const MotionTextarea = forwardRef<HTMLTextAreaElement, CleanTextareaProps & { whileFocus?: any }>(
+export const MotionTextarea = forwardRef<HTMLTextAreaElement, CleanTextareaProps & { whileFocus?: TargetAndTransition }>(
   ({ className = "", whileFocus, ...props }, ref) => (
     <motion.textarea
       ref={ref}
@@ -213,6 +213,8 @@ export function ScrollReveal({
     const el = ref.current;
     if (!el) return;
     if (typeof IntersectionObserver === "undefined") {
+      // Fallback for browsers without IntersectionObserver: show content once.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setRevealed(true);
       return;
     }

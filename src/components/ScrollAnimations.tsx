@@ -21,8 +21,8 @@ function omitAnimationProps<T extends object>(props: T): Omit<T, "onAnimationSta
     onHoverEnd,
     style: _style,
     ...rest 
-  } = props as any;
-  return rest;
+  } = props as Record<string, unknown>;
+  return rest as Omit<T, "onAnimationStart" | "onAnimationEnd" | "onAnimationIteration" | "onDragStart" | "onDrag" | "onDragEnd" | "onDragEnter" | "onDragLeave" | "onDragOver" | "onDrop" | "onHoverStart" | "onHoverEnd" | "style">;
 }
 
 /** Enhanced scroll progress bar with gradient and glow */
@@ -50,9 +50,9 @@ export function ScrollProgress() {
           background: "linear-gradient(90deg, var(--accent), var(--accent-strong), var(--accent))",
           backgroundSize: "200% 100%",
           backgroundPositionX: gradientX,
+          scaleX,
           willChange: "transform, background-position",
         }}
-        animate={{ scaleX: scaleX as any }}
       />
     </motion.div>
   );

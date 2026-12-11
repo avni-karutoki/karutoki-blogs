@@ -65,6 +65,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    // The DOM/localStorage theme is browser-only; hydrate it after mount.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setThemeState(getInitialTheme());
     setMounted(true);
   }, []);

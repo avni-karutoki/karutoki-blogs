@@ -1,5 +1,6 @@
 "use client";
 
+import { useId } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
 /**
@@ -9,6 +10,11 @@ import { motion, useReducedMotion } from "framer-motion";
  */
 export default function Swirl({ className = "" }: { className?: string }) {
   const reduceMotion = useReducedMotion();
+  // Several swirls can share a page; fixed gradient IDs would collide and
+  // make every divider reference the first one's gradients.
+  const uid = useId().replace(/:/g, "");
+  const leftId = `${uid}-swirl-fade-left`;
+  const rightId = `${uid}-swirl-fade-right`;
 
   if (reduceMotion) {
     return (
@@ -19,7 +25,7 @@ export default function Swirl({ className = "" }: { className?: string }) {
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
       >
-        <StaticContent />
+        <StaticContent leftId={leftId} rightId={rightId} />
       </svg>
     );
   }
@@ -33,11 +39,11 @@ export default function Swirl({ className = "" }: { className?: string }) {
       aria-hidden="true"
     >
       <defs>
-        <linearGradient id="swirl-fade-left" x1="0" y1="0" x2="1" y2="0">
+        <linearGradient id={leftId} x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="currentColor" stopOpacity="0" />
           <stop offset="1" stopColor="currentColor" stopOpacity="0.7" />
         </linearGradient>
-        <linearGradient id="swirl-fade-right" x1="0" y1="0" x2="1" y2="0">
+        <linearGradient id={rightId} x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="currentColor" stopOpacity="0.7" />
           <stop offset="1" stopColor="currentColor" stopOpacity="0" />
         </linearGradient>
@@ -45,7 +51,7 @@ export default function Swirl({ className = "" }: { className?: string }) {
       {/* fading side lines — drawn from the center outward */}
       <motion.line
         x1="78" y1="12" x2="4" y2="12"
-        stroke="url(#swirl-fade-left)"
+        stroke={`url(#${leftId})`}
         strokeWidth="1.2"
         strokeLinecap="round"
         initial={{ pathLength: 0, opacity: 0 }}
@@ -55,7 +61,7 @@ export default function Swirl({ className = "" }: { className?: string }) {
       />
       <motion.line
         x1="122" y1="12" x2="196" y2="12"
-        stroke="url(#swirl-fade-right)"
+        stroke={`url(#${rightId})`}
         strokeWidth="1.2"
         strokeLinecap="round"
         initial={{ pathLength: 0, opacity: 0 }}
@@ -105,21 +111,21 @@ export default function Swirl({ className = "" }: { className?: string }) {
   );
 }
 
-function StaticContent() {
+function StaticContent({ leftId, rightId }: { leftId: string; rightId: string }) {
   return (
     <>
       <defs>
-        <linearGradient id="swirl-fade-left" x1="0" y1="0" x2="1" y2="0">
+        <linearGradient id={leftId} x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="currentColor" stopOpacity="0" />
           <stop offset="1" stopColor="currentColor" stopOpacity="0.7" />
         </linearGradient>
-        <linearGradient id="swirl-fade-right" x1="0" y1="0" x2="1" y2="0">
+        <linearGradient id={rightId} x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="currentColor" stopOpacity="0.7" />
           <stop offset="1" stopColor="currentColor" stopOpacity="0" />
         </linearGradient>
       </defs>
-      <line x1="4" y1="12" x2="78" y2="12" stroke="url(#swirl-fade-left)" strokeWidth="1.2" strokeLinecap="round" />
-      <line x1="122" y1="12" x2="196" y2="12" stroke="url(#swirl-fade-right)" strokeWidth="1.2" strokeLinecap="round" />
+      <line x1="4" y1="12" x2="78" y2="12" stroke={`url(#${leftId})`} strokeWidth="1.2" strokeLinecap="round" />
+      <line x1="122" y1="12" x2="196" y2="12" stroke={`url(#${rightId})`} strokeWidth="1.2" strokeLinecap="round" />
       <circle cx="86" cy="12" r="1.4" fill="currentColor" opacity="0.55" />
       <circle cx="114" cy="12" r="1.4" fill="currentColor" opacity="0.55" />
       <rect x="94.5" y="6.5" width="11" height="11" rx="1.5" transform="rotate(45 100 12)" stroke="currentColor" strokeWidth="1.3" />

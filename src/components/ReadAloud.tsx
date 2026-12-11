@@ -13,6 +13,8 @@ export default function ReadAloud({ text, title }: { text: string; title: string
   const utterRef = useRef<SpeechSynthesisUtterance | null>(null);
 
   useEffect(() => {
+    // Browser capability check can only run on the client; one-time hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setSupported(typeof window !== "undefined" && "speechSynthesis" in window);
     return () => {
       if (typeof window !== "undefined" && "speechSynthesis" in window) {

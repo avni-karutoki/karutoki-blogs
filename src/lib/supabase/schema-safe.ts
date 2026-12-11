@@ -33,7 +33,7 @@ export async function mutateSchemaSafe(
   run: (payload: Record<string, unknown>) => PromiseLike<{ error: SupabaseLikeError | null }>,
   payload: Record<string, unknown>,
 ): Promise<{ error: SupabaseLikeError | null; missing: string[] }> {
-  let working: Record<string, unknown> = { ...payload };
+  const working: Record<string, unknown> = { ...payload };
   const missing: string[] = [];
 
   for (let attempt = 0; attempt < 10; attempt++) {
@@ -67,7 +67,6 @@ export async function selectSchemaSafe<T = Record<string, unknown>>(
   const missing: string[] = [];
 
   for (let attempt = 0; attempt < 10; attempt++) {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     let query = client.from(table).select(wanted.join(", "));
     if (opts.filter) query = opts.filter(query);
 

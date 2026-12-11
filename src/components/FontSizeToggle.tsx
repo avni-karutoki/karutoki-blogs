@@ -22,6 +22,9 @@ export default function FontSizeToggle() {
   useEffect(() => {
     try {
       const saved = localStorage.getItem(KEY) as Size | null;
+      // One-time hydration of a browser-only value; the server render must
+      // stay at the default or React reports a mismatch.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       if (saved === "large" || saved === "compact") setSize(saved);
     } catch {
       /* ignore */

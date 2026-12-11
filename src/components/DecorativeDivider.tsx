@@ -15,6 +15,9 @@ export default function DecorativeDivider({
   className = "",
   variant = "flourish",
 }: DecorativeDividerProps) {
+  // Hooks must run unconditionally — call this before any early return.
+  const reduceMotion = useReducedMotion();
+
   if (variant === "simple") {
     return (
       <div className={`flex items-center justify-center py-6 text-[var(--border-color)] ${className}`}>
@@ -24,8 +27,6 @@ export default function DecorativeDivider({
       </div>
     );
   }
-
-  const reduceMotion = useReducedMotion();
 
   if (reduceMotion) {
     return <StaticFlourish className={className} />;
