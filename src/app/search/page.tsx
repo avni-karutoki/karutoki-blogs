@@ -68,6 +68,7 @@ export default function SearchPage() {
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="A title, a feeling, a word…"
+          aria-label="Search writings"
           className="flex-1 bg-transparent font-serif text-2xl text-[var(--text-primary)] outline-none placeholder:text-[var(--text-faint)]"
         />
         <button
@@ -83,7 +84,15 @@ export default function SearchPage() {
       </form>
       </Reveal>
 
-      <div className="mt-10 w-full space-y-2">
+      <div className="mt-10 w-full space-y-2" aria-busy={loading}>
+        {loading &&
+          Array.from({ length: 4 }).map((_, i) => (
+            <div key={i} className="animate-pulse border-b border-[var(--border-color)] py-5">
+              <div className="h-2 w-16 rounded-full bg-[var(--bg-secondary)]" />
+              <div className="mt-3 h-5 w-2/3 rounded bg-[var(--bg-secondary)]" />
+              <div className="mt-2 h-3 w-full rounded bg-[var(--bg-secondary)]" />
+            </div>
+          ))}
         {searched && !loading && results.length === 0 && (
           <p className="body-text text-center">No writings match that, yet.</p>
         )}

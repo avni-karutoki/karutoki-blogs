@@ -45,6 +45,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://karutoki-blogs.vercel.app"),
   title: "Karutoki Blogs",
   description:
     "Poems, stories, and pieces of me, tucked between the lines. Words for the things left unsaid — by Avni Goel aka Karutoki.",
@@ -71,7 +72,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="coffee" suppressHydrationWarning>
+    <html lang="en" data-theme="coffee" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head />
       <body
         className={`${caveat.variable} ${cormorant.variable} ${inter.variable} font-sans antialiased`}
@@ -87,8 +88,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <IntroSplash />
             <ScrollProgressBar />
             <AnnouncementBar />
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-[var(--text-heading)] focus:px-4 focus:py-2 focus:font-sans focus:text-sm focus:text-[var(--bg-primary)]"
+            >
+              Skip to content
+            </a>
             <Navbar />
-            <main className="min-h-[72vh]">
+            <main id="main-content" className="min-h-[72vh]">
               <PageTransition>{children}</PageTransition>
             </main>
             <Footer />

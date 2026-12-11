@@ -34,7 +34,9 @@ export default function NewsletterForm() {
   return (
     <div>
       <form onSubmit={handleSubmit} className="mt-6 flex gap-2 justify-center">
+        <label htmlFor="newsletter-email" className="sr-only">Email address</label>
         <input
+          id="newsletter-email"
           type="email"
           required
           placeholder="Enter your email..."
@@ -47,12 +49,12 @@ export default function NewsletterForm() {
         </button>
       </form>
       {status === "done" && (
-        <p className="animate-fadeIn mt-3 font-serif text-sm italic text-[var(--accent)]">
+        <p aria-live="polite" className="animate-fadeIn mt-3 font-serif text-sm italic text-[var(--accent)]">
           Welcome in — you&apos;ll hear from me soon.
         </p>
       )}
       {status === "error" && (
-        <p className="mt-3 font-sans text-xs text-red-500">
+        <p role="alert" aria-live="polite" className="mt-3 font-sans text-xs text-red-500">
           Something went wrong — please try again.
         </p>
       )}

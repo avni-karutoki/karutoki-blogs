@@ -152,6 +152,7 @@ export default function SearchOverlay() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Type a title, category, or thought..."
+            aria-label="Search writings"
             autoFocus
             className="w-full bg-transparent font-serif text-xl sm:text-2xl text-[var(--text-primary)] placeholder-[var(--text-muted)] outline-none pr-16"
           />

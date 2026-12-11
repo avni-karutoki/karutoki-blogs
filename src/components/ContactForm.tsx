@@ -82,8 +82,9 @@ export default function ContactForm({ className = "" }: { className?: string }) 
     <form onSubmit={handleSubmit} className={`vintage-card pen-form space-y-7 p-7 sm:p-9 ${className}`}>
       <div className="grid gap-7 sm:grid-cols-2">
         <div>
-          <label className="eyebrow">Name</label>
+          <label htmlFor="contact-name" className="eyebrow">Name</label>
           <input
+            id="contact-name"
             required
             value={form.name}
             onChange={update("name")}
@@ -92,8 +93,9 @@ export default function ContactForm({ className = "" }: { className?: string }) 
           />
         </div>
         <div>
-          <label className="eyebrow">Email</label>
+          <label htmlFor="contact-email" className="eyebrow">Email</label>
           <input
+            id="contact-email"
             required
             type="email"
             value={form.email}
@@ -105,7 +107,7 @@ export default function ContactForm({ className = "" }: { className?: string }) 
       </div>
 
       <div>
-        <label className="eyebrow">What&apos;s this about?</label>
+        <label htmlFor="contact-subject" className="eyebrow">What&apos;s this about?</label>
         <div className="mt-2 flex flex-wrap gap-2">
           {SUBJECT_CHIPS.map((chip) => (
             <button
@@ -119,6 +121,7 @@ export default function ContactForm({ className = "" }: { className?: string }) 
           ))}
         </div>
         <input
+          id="contact-subject"
           value={form.subject}
           onChange={update("subject")}
           placeholder="…or write your own subject"
@@ -127,8 +130,9 @@ export default function ContactForm({ className = "" }: { className?: string }) 
       </div>
 
       <div>
-        <label className="eyebrow">Message</label>
+        <label htmlFor="contact-message" className="eyebrow">Message</label>
         <textarea
+          id="contact-message"
           required
           rows={5}
           value={form.message}
@@ -142,7 +146,7 @@ export default function ContactForm({ className = "" }: { className?: string }) 
         {status === "loading" ? "Sealing the envelope…" : "Send message →"}
       </button>
       {status === "error" && (
-        <p className="pen-shake font-sans text-sm text-red-500">The letter wouldn&apos;t leave — please try again in a moment.</p>
+        <p role="alert" aria-live="polite" className="pen-shake font-sans text-sm text-red-500">The letter wouldn&apos;t leave — please try again in a moment.</p>
       )}
     </form>
   );
