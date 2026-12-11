@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import Image from "next/image";
 import { moodFromTags, type MoodTheme } from "@/lib/mood";
 import { categoryLabel } from "@/lib/types";
 
@@ -53,13 +54,12 @@ export default function MidnightCard({
         {/* the window — cover photo or this writing's own patch of night */}
         {coverImage ? (
           <div className="midnight-card__window midnight-card__window--photo">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               src={coverImage}
               alt={title}
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              fill
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             />
             <div className="midnight-card__tint" aria-hidden />
           </div>

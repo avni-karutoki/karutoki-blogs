@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { MotionCard, MotionLink, ScrollReveal } from "./MotionPrimitives";
 
@@ -28,16 +29,16 @@ export default function WritingCard({
         <div>
           {/* Cover Image if available */}
           {coverImage ? (
-            <div className="mb-7 overflow-hidden rounded-xl border border-[var(--border-color)] aspect-[16/10] hover-lift">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <motion.img
-                src={coverImage}
-                alt={title}
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full object-cover transition-transform duration-500"
-                whileHover={{ scale: 1.05 }}
-              />
+            <div className="relative mb-7 overflow-hidden rounded-xl border border-[var(--border-color)] aspect-[16/10] hover-lift">
+              <motion.div className="absolute inset-0" whileHover={{ scale: 1.05 }} transition={{ duration: 0.5 }}>
+                <Image
+                  src={coverImage}
+                  alt={title}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover"
+                />
+              </motion.div>
             </div>
           ) : (
             <div className="mb-7 flex h-40 w-full items-center justify-center rounded-xl border border-[var(--border-pink)] bg-[var(--bg-secondary)] text-center p-4 hover-lift">

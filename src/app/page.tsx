@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import Hero from "@/components/Hero";
 import Reveal, { SpringReveal } from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
@@ -133,14 +134,15 @@ export default async function HomePage() {
                   className="flex h-full flex-col"
                 >
                   {post.cover_image ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={post.cover_image}
-                      alt={post.title}
-                      loading="lazy"
-                      decoding="async"
-                      className="mb-4 aspect-[16/10] w-full rounded-xl border border-[var(--border-color)] object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                    />
+                    <div className="relative mb-4 aspect-[16/10] w-full overflow-hidden rounded-xl border border-[var(--border-color)]">
+                      <Image
+                        src={post.cover_image}
+                        alt={post.title}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                      />
+                    </div>
                   ) : null}
                   <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">
                     {categoryLabel(post.category)}
@@ -179,8 +181,7 @@ export default async function HomePage() {
                   {/* the circle itself (photo drops in via Admin → About) */}
                   <div className="relative aspect-square overflow-hidden rounded-full border-4 border-[var(--bg-card)] shadow-[var(--shadow-card)] ring-1 ring-[var(--accent)]/50 bg-[linear-gradient(160deg,var(--accent-soft),transparent_70%)]">
                     {about.imageUrl ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={about.imageUrl} alt="About" className="absolute inset-0 h-full w-full object-cover" />
+                      <Image src={about.imageUrl} alt="Karutoki" fill sizes="(max-width: 768px) 70vw, 288px" className="object-cover" />
                     ) : null}
                   </div>
                 </div>

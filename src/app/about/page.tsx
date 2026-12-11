@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import Swirl from "@/components/Swirl";
 import Reveal from "@/components/Reveal";
 import RichText, { InlineText } from "@/components/RichText";
@@ -66,11 +67,12 @@ export default async function AboutPage() {
                 {/* the circle itself */}
                 <div className="about-portrait__frame relative aspect-square overflow-hidden rounded-full border-4 border-[var(--bg-card)] shadow-[var(--shadow-card)] ring-1 ring-[var(--accent)]/50">
                   {about.imageUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
+                    <Image
                       src={about.imageUrl}
                       alt="Karutoki"
-                      className="about-portrait__image absolute inset-0 h-full w-full"
+                      fill
+                      sizes="(max-width: 768px) 70vw, 320px"
+                      className="about-portrait__image"
                       style={{
                         objectFit: about.imageFit ?? "cover",
                         objectPosition: portraitPos,
@@ -118,14 +120,15 @@ export default async function AboutPage() {
                   className="vintage-card w-40 p-2 pb-3 transition-transform duration-300 hover:-translate-y-1 sm:w-44"
                   style={{ transform: `rotate(${i % 2 === 0 ? -2 : 2}deg)` }}
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={src}
-                    alt={`Karutoki ${i + 1}`}
-                    loading="lazy"
-                    decoding="async"
-                    className="aspect-square w-full rounded-sm object-cover"
-                  />
+                  <div className="relative aspect-square w-full overflow-hidden rounded-sm">
+                    <Image
+                      src={src}
+                      alt={`Karutoki ${i + 1}`}
+                      fill
+                      sizes="(max-width: 640px) 40vw, 176px"
+                      className="object-cover"
+                    />
+                  </div>
                 </div>
               </Reveal>
             ))}

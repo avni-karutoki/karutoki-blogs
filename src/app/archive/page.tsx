@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import Reveal from "@/components/Reveal";
 import Swirl from "@/components/Swirl";
 import ThreadInk from "@/components/ThreadInk";
@@ -159,13 +160,12 @@ export default async function ArchivePage() {
                         >
                           <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-[var(--border-color)] bg-[var(--accent-soft)]">
                             {p.cover_image ? (
-                              // eslint-disable-next-line @next/next/no-img-element
-                              <img
+                              <Image
                                 src={p.cover_image}
                                 alt=""
-                                loading="lazy"
-                                decoding="async"
-                                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                                fill
+                                sizes="56px"
+                                className="object-cover transition-transform duration-500 group-hover:scale-110"
                               />
                             ) : (
                               <span className="grid h-full w-full place-items-center font-script text-2xl text-[var(--accent)]">

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import Reveal, { SpringReveal } from "@/components/Reveal";
 import { createPublicClient as createClient } from "@/lib/supabase/server";
 import type { Post } from "@/lib/types";
@@ -138,12 +139,15 @@ export default async function WritingsPage({
           >
             <Link href={`/writings/${post.slug}`} className="flex h-full flex-col">
               {post.cover_image ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={post.cover_image}
-                  alt={post.title}
-                  className="mb-4 aspect-[16/10] w-full rounded-xl border border-[var(--border-color)] object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                />
+                <div className="relative mb-4 aspect-[16/10] w-full overflow-hidden rounded-xl border border-[var(--border-color)]">
+                  <Image
+                    src={post.cover_image}
+                    alt={post.title}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                  />
+                </div>
               ) : null}
               <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">
                 {categoryLabel(post.category)}

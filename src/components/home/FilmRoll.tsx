@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import Reveal from "@/components/Reveal";
 import type { Post } from "@/lib/types";
 
@@ -19,12 +20,12 @@ function Frame({ post, index, clone = false }: { post: Post; index: number; clon
       className="film-frame group relative block shrink-0"
     >
       <span className="film-frame__cell">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Image
           src={post.cover_image ?? ""}
           alt={clone ? "" : post.title}
-          loading="lazy"
-          decoding="async"
+          width={384}
+          height={264}
+          sizes="(max-width: 640px) 10rem, 12rem"
         />
         <span className="film-frame__caption font-sans">{post.title}</span>
       </span>
