@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Image from "next/image";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { createPublicClient as createClient } from "@/lib/supabase/server";
 import Swirl from "@/components/Swirl";
@@ -10,8 +12,12 @@ import ReadingProgress from "@/components/ReadingProgress";
 import FontSizeToggle from "@/components/FontSizeToggle";
 import WritingComments from "@/components/WritingComments";
 import ReadAloud from "@/components/ReadAloud";
-import type { Post } from "@/lib/types";
+import type { AboutSettings, Post } from "@/lib/types";
 import { categoryLabel } from "@/lib/types";
+import { DEFAULT_ABOUT, getSiteSetting } from "@/lib/site";
+import { firstTextBlock, InlineText } from "@/components/RichText";
+import { normalizeTag } from "@/lib/tags";
+import NewsletterForm from "@/components/NewsletterForm";
 import { formatDate } from "@/lib/date";
 
 // Cache rendered posts for 60s; slugs not known at build time are
@@ -77,13 +83,33 @@ async function getRelated(category: string, slug: string) {
   const supabase = await createClient();
   const { data } = await supabase
     .from("posts")
-    .select("slug, title, excerpt")
+    .select("slug, title, excerpt, category, cover_image")
     .eq("published", true)
     .eq("category", category)
     .neq("slug", slug)
     .order("created_at", { ascending: false })
     .limit(3);
-  return (data as { slug: string; title: string; excerpt: string | null }[]) || [];
+  return (data as { slug: string; title: string; excerpt: string | null; category: string; cover_image: string | null }[]) || [];
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const post = await getPost(slug);
+  if (!post) return { title: "Writing not found" };
+
+  const description = post.excerpt?.trim() || `${post.title} — a writing by Karutoki.`;
+  const url = `/writings/${slug}`;
+  return {
+    title: post.title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { title: post.title, description, type: "article", url },
+    twitter: { card: "summary_large_image", title: post.title, description },
+  };
 }
 
 export default async function WritingDetailPage({
@@ -95,9 +121,13 @@ export default async function WritingDetailPage({
   const post = await getPost(slug);
   if (!post) notFound();
 
-  const [{ prev, next }, related] = await Promise.all([
+  const [{ prev, next }, related, about] = await Promise.all([
     getNeighbours(post.created_at),
     getRelated(post.category, post.slug),
+    (async () => {
+      const supabase = await createClient();
+      return getSiteSetting<AboutSettings>(supabase, "about", DEFAULT_ABOUT);
+    })(),
   ]);
 
   // The body renders block by block so each paragraph fades in as the
@@ -129,11 +159,16 @@ export default async function WritingDetailPage({
       {post.cover_image ? (
         // eslint-disable-next-line @next/next/no-img-element
         <Reveal>
-          <img
-            src={post.cover_image}
-            alt={post.title}
-            className="mt-8 aspect-[16/9] w-full rounded-2xl border border-[var(--border-color)] object-cover shadow-[var(--shadow-card)]"
-          />
+          <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[var(--border-color)] shadow-[var(--shadow-card)]">
+            <Image
+              src={post.cover_image}
+              alt={post.title}
+              fill
+              priority
+              sizes="(max-width: 768px) 100vw, 672px"
+              className="object-cover"
+            />
+          </div>
         </Reveal>
       ) : null}
 
@@ -155,10 +190,10 @@ export default async function WritingDetailPage({
             {post.tags.slice(0, 5).map((tag) => (
               <Link
                 key={tag}
-                href={`/tags/${encodeURIComponent(tag)}`}
+                href={`/tags/${encodeURIComponent(normalizeTag(tag))}`}
                 className="rounded-full border border-[var(--border-color)] bg-[var(--accent-soft)] px-3 py-1 font-sans text-[11px] font-medium text-[var(--accent)] transition-colors hover:border-[var(--accent)]"
               >
-                #{tag}
+                #{normalizeTag(tag)}
               </Link>
             ))}
             {post.tags.length > 5 && (
@@ -167,10 +202,10 @@ export default async function WritingDetailPage({
                 {post.tags.slice(5).map((tag) => (
                   <Link
                     key={tag}
-                    href={`/tags/${encodeURIComponent(tag)}`}
+                    href={`/tags/${encodeURIComponent(normalizeTag(tag))}`}
                     className="writing-tags__extra rounded-full border border-[var(--border-color)] bg-[var(--accent-soft)] px-3 py-1 font-sans text-[11px] font-medium text-[var(--accent)] transition-colors hover:border-[var(--accent)]"
                   >
-                    #{tag}
+                    #{normalizeTag(tag)}
                   </Link>
                 ))}
               </>
@@ -217,14 +252,15 @@ export default async function WritingDetailPage({
                   className="vintage-card w-40 p-2 pb-3 transition-transform duration-300 hover:-translate-y-1 sm:w-44"
                   style={{ transform: `rotate(${i % 2 === 0 ? -2 : 2}deg)` }}
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={src}
-                    alt={`${post.title} — moment ${i + 1}`}
-                    loading="lazy"
-                    decoding="async"
-                    className="aspect-square w-full rounded-sm object-cover"
-                  />
+                  <div className="relative aspect-square w-full overflow-hidden rounded-sm">
+                    <Image
+                      src={src}
+                      alt={`${post.title} — moment ${i + 1}`}
+                      fill
+                      sizes="(max-width: 640px) 40vw, 176px"
+                      className="object-cover"
+                    />
+                  </div>
                 </div>
               </Reveal>
             ))}
@@ -249,9 +285,20 @@ export default async function WritingDetailPage({
           <div className="mt-6 grid gap-4 sm:grid-cols-3">
             {related.map((r, i) => (
               <SpringReveal key={r.slug} delay={i * 0.08} whileHover={{ y: -6 }}>
-                <Link href={`/writings/${r.slug}`} className="vintage-card group block p-5">
+                <Link href={`/writings/${r.slug}`} className="vintage-card group block overflow-hidden p-5">
+                  {r.cover_image && (
+                    <div className="relative mb-4 aspect-[16/9] overflow-hidden rounded-xl border border-[var(--border-color)]">
+                      <Image
+                        src={r.cover_image}
+                        alt=""
+                        fill
+                        sizes="(max-width: 640px) 100vw, 224px"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
+                  )}
                   <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">
-                    {categoryLabel(post.category)}
+                    {categoryLabel(r.category)}
                   </p>
                   <p className="mt-2 font-script text-2xl leading-tight text-[var(--text-heading)] transition-colors group-hover:text-[var(--accent)]">
                     {r.title}
@@ -300,6 +347,39 @@ export default async function WritingDetailPage({
             )}
           </div>
         </div>
+      </Reveal>
+
+      {/* The writer — a quiet, professional signature at the end of the read */}
+      <Reveal>
+        <section className="mt-16 border-t border-[var(--border-color)] pt-10 text-center">
+          <p className="eyebrow">The writer behind the words</p>
+          <div className="vintage-card mx-auto mt-6 flex max-w-xl flex-col items-center gap-5 p-6 text-center sm:flex-row sm:text-left">
+            <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full border-4 border-[var(--bg-card)] shadow-[var(--shadow-card)] ring-1 ring-[var(--accent)]">
+              {about.imageUrl ? (
+                <Image src={about.imageUrl} alt="Karutoki" fill sizes="96px" className="object-cover" />
+              ) : (
+                <span className="grid h-full w-full place-items-center font-script text-5xl text-[var(--accent)]">K</span>
+              )}
+            </div>
+            <div className="min-w-0 flex-1">
+              <h2 className="text-2xl!">{about.title || "Karutoki"}</h2>
+              <p className="lead mt-2 line-clamp-3">
+                <InlineText text={firstTextBlock(about.bio)} />
+              </p>
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:justify-start">
+                <Link href="/about" className="ink-link font-sans text-[11px] font-semibold uppercase tracking-[0.2em]">
+                  More about me →
+                </Link>
+                <Link href="/contact" className="ink-link font-sans text-[11px] font-semibold uppercase tracking-[0.2em]">
+                  Say hello
+                </Link>
+              </div>
+            </div>
+          </div>
+          <div className="mx-auto mt-6 max-w-md">
+            <NewsletterForm />
+          </div>
+        </section>
       </Reveal>
     </div>
   );
