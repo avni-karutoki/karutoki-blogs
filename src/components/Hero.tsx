@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import Link from "next/link";
+import Image from "next/image";
 import KarutokiLogo from "./KarutokiLogo";
 import { CountUp, ScrollReveal, StaggerGroup, MotionLink } from "./MotionPrimitives";
 import type { HeroSettings, Post } from "@/lib/types";
@@ -77,6 +78,9 @@ export default function Hero({
   counts: { poems: number; blogs: number; talks: number };
 }) {
   const slides = getSlideshowSlides(hero, featured);
+  // The saved hero copy can still contain the old opening phrase; strip it so
+  // both the intro line and the slide caption stay clean without a DB edit.
+  const heroSubtitle = (hero.subtitle ?? "").replace(/^\s*an engineer in the making\s*,\s*/i, "").trim();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const images = slides.map((s) => s.src);
@@ -108,14 +112,23 @@ export default function Hero({
     return () => clearInterval(interval);
   }, [images.length, isHovered]);
 
-  const goToSlide = useCallback((index: number) => {
-    setCurrentIndex(index);
-  }, []);
+  const goToSlide = (index: number) => setCurrentIndex(index);
 
   const latest = featured[0];
   // Picture crop/adjust as set in the admin.
   const fit = hero.imageFit ?? "cover";
   const focus = `${hero.imagePosX ?? 50}% ${hero.imagePosY ?? 50}%`;
+  // Linked slides borrow their writing's title; curated images get the site's
+  // own line, so the frame always reads like a curated cover.
+  const slideCaption = (i: number): string => {
+    const href = slides[i]?.href;
+    if (href?.startsWith("/writings/")) {
+      const slug = href.slice("/writings/".length);
+      const linked = featured.find((p) => p.slug === slug);
+      if (linked) return linked.title;
+    }
+    return (heroSubtitle.split(",")[0] || "Words for the things left unsaid").trim();
+  };
 
   return (
     <section ref={sectionRef} className="relative overflow-hidden">
@@ -144,7 +157,7 @@ export default function Hero({
               )}
             </ScrollReveal>
             <ScrollReveal as="p" variant="fadeUp" className="lead mt-5 max-w-md md:mx-0 mx-auto">
-              {hero.subtitle}
+              {heroSubtitle}
             </ScrollReveal>
             <ScrollReveal as="div" variant="fadeUp" className="mt-8 flex flex-wrap items-center justify-center gap-4 md:justify-start">
               <MotionLink href="/writings" className="btn-ink" whileHover={{ scale: 1.03 }}>
@@ -197,18 +210,23 @@ export default function Hero({
               {slides.length > 0 ? (
                 slides.map((slide, i) => {
                   const img = (
-                    <motion.img
-                      src={slide.src}
-                      alt={`Hero slide ${i + 1}`}
-                      className={`absolute inset-0 w-full h-full ${slide.href ? "cursor-pointer" : ""}`}
+                    <motion.div
+                      className={`absolute inset-0 ${slide.href ? "cursor-pointer" : ""}`}
                       initial={{ opacity: 0 }}
                       animate={{ opacity: currentIndex === i ? 1 : 0 }}
                       transition={{ duration: 0.8, ease: EASE }}
-                      style={{ objectFit: fit, objectPosition: focus, y: reduceMotion ? 0 : imgY, scale: reduceMotion ? zoomPct : imgScale, willChange: "transform" }}
-                      loading={i === 0 ? "eager" : "lazy"}
-                      decoding="async"
-                      fetchPriority={i === 0 ? "high" : "low"}
-                    />
+                      style={{ y: reduceMotion ? 0 : imgY, scale: reduceMotion ? zoomPct : imgScale, willChange: "transform" }}
+                    >
+                      <Image
+                        src={slide.src}
+                        alt={slideCaption(i) ?? `Hero slide ${i + 1}`}
+                        fill
+                        priority={i === 0}
+                        sizes="(max-width: 768px) 100vw, 44rem"
+                        className="object-cover"
+                        style={{ objectFit: fit, objectPosition: focus }}
+                      />
+                    </motion.div>
                   );
                   // Linked slides get a full-frame anchor (positioned so the
                   // absolutely-placed image works inside it); unlinked slides
@@ -241,6 +259,19 @@ export default function Hero({
 
             {/* Gradient overlay */}
             <div className="pointer-events-none absolute inset-0" style={{ background: "var(--hero-veil)" }} />
+
+            {/* Editorial caption over the active slide — a small magazine-style
+                credit that makes the slideshow read like a curated cover. */}
+            {slides.length > 0 && (
+              <div className="pointer-events-none absolute bottom-12 left-5 z-10 max-w-[65%] text-[#fffaf4] [text-shadow:0_2px_14px_rgba(0,0,0,0.65)] sm:bottom-14 sm:left-7">
+                <p className="font-sans text-[9px] font-semibold uppercase tracking-[0.28em] opacity-85">
+                  {slides[currentIndex]?.href ? "From the desk" : "The Karutoki journal"} · {currentIndex + 1} / {images.length}
+                </p>
+                <p className="mt-1 line-clamp-2 font-script text-xl leading-tight sm:text-2xl">
+                  {slideCaption(currentIndex)}
+                </p>
+              </div>
+            )}
 
             {/* Slide indicators */}
             {images.length > 1 && (
