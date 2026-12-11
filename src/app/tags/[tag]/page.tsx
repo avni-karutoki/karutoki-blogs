@@ -3,6 +3,7 @@ import Reveal from "@/components/Reveal";
 import { createPublicClient as createClient } from "@/lib/supabase/server";
 import { categoryLabel } from "@/lib/types";
 import { selectSchemaSafe } from "@/lib/supabase/schema-safe";
+import { normalizeTag } from "@/lib/tags";
 
 export const revalidate = 60;
 
@@ -18,7 +19,7 @@ export async function generateStaticParams() {
     const tags = new Set<string>();
     (data || []).forEach((p) =>
       (p.tags || []).forEach((t) => {
-        const tag = t.trim();
+        const tag = normalizeTag(t);
         if (tag) tags.add(tag);
       })
     );
@@ -34,7 +35,7 @@ export default async function TagPage({
   params: Promise<{ tag: string }>;
 }) {
   const { tag } = await params;
-  const decoded = decodeURIComponent(tag);
+  const decoded = normalizeTag(decodeURIComponent(tag));
 
   type Row = {
     slug: string;
@@ -56,7 +57,7 @@ export default async function TagPage({
       },
     );
     posts = (data || []).filter((p) =>
-      (p.tags || []).some((t) => t.trim().toLowerCase() === decoded.toLowerCase())
+      (p.tags || []).some((t) => normalizeTag(t).toLowerCase() === decoded.toLowerCase())
     );
   } catch {
     posts = [];

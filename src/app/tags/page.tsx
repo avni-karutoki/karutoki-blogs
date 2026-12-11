@@ -2,6 +2,7 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import { createPublicClient as createClient } from "@/lib/supabase/server";
 import { selectSchemaSafe } from "@/lib/supabase/schema-safe";
+import { normalizeTag } from "@/lib/tags";
 
 export const revalidate = 60;
 
@@ -22,7 +23,7 @@ export default async function TagsPage() {
     );
     (data || []).forEach((p) => {
       (p.tags || []).forEach((t) => {
-        const tag = t.trim();
+        const tag = normalizeTag(t);
         if (tag) counts.set(tag, (counts.get(tag) ?? 0) + 1);
       });
     });
