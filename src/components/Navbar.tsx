@@ -304,7 +304,7 @@ export default function Navbar() {
             <MotionLink href="https://substack.com/@karutoki" target="_blank" rel="noreferrer" whileHover={{ y: -2 }} whileTap={{ scale: 0.9 }}>SUB</MotionLink>
             <MotionLink href="https://www.linkedin.com/in/avni-karutoki" target="_blank" rel="noreferrer" whileHover={{ y: -2 }} whileTap={{ scale: 0.9 }}>IN</MotionLink>
             <MotionLink href="https://medium.com/@goelavni01" target="_blank" rel="noreferrer" whileHover={{ y: -2 }} whileTap={{ scale: 0.9 }}>MED</MotionLink>
-            <MotionLink href="https://x.com/avnikaruroki" target="_blank" rel="noreferrer" whileHover={{ y: -2 }} whileTap={{ scale: 0.9 }}>X</MotionLink>
+            <MotionLink href="https://x.com/avnikarutoki" target="_blank" rel="noreferrer" whileHover={{ y: -2 }} whileTap={{ scale: 0.9 }}>X</MotionLink>
           </div>
         </div>
       </aside>

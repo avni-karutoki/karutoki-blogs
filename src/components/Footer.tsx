@@ -49,7 +49,7 @@ const socials = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/avni-karutoki", Icon: LinkedInIcon },
   { label: "Medium", href: "https://medium.com/@goelavni01", Icon: MediumIcon },
   { label: "Substack", href: "https://substack.com/@karutoki", Icon: SubstackIcon },
-  { label: "X", href: "https://x.com/avnikaruroki", Icon: XIcon },
+  { label: "X", href: "https://x.com/avnikarutoki", Icon: XIcon },
 ];
 
 const exploreLinks = [

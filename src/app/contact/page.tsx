@@ -60,7 +60,7 @@ const socials = [
   { label: "LinkedIn", handle: "in/avni-karutoki", href: "https://www.linkedin.com/in/avni-karutoki", Icon: LinkedInIcon },
   { label: "Medium", handle: "@goelavni01", href: "https://medium.com/@goelavni01", Icon: MediumIcon },
   { label: "Substack", handle: "@karutoki", href: "https://substack.com/@karutoki", Icon: SubstackIcon },
-  { label: "X", handle: "@avnikaruroki", href: "https://x.com/avnikaruroki", Icon: XIcon },
+  { label: "X", handle: "@avnikarutoki", href: "https://x.com/avnikarutoki", Icon: XIcon },
 ];
 
 export default function ContactPage() {
