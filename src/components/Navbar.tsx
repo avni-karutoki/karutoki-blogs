@@ -279,22 +279,60 @@ export default function Navbar() {
         </StaggerGroup>
 
         <div className="mt-6 border-t border-[var(--border-color)] pt-5">
-          <p className="mb-3 font-sans text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--accent)]">Theme palette</p>
-          <StaggerGroup stagger={0.04} className="grid grid-cols-2 gap-2">
-            {themes.map((t) => (
-              <MotionButton
-                key={t.id}
-                type="button"
-                onClick={() => { setTheme(t.id); setMenuOpen(false); }}
-                className={`flex items-center gap-2 rounded-xl border p-2.5 font-sans text-xs transition ${theme === t.id ? "border-[var(--accent)] bg-[var(--accent-soft)] font-semibold text-[var(--accent)]" : "border-[var(--border-color)] text-[var(--text-primary)]"}`}
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-              >
-                <span className="h-3.5 w-3.5 rounded-full border border-black/10" style={{ backgroundColor: t.previewColor }} />
-                {t.icon} {t.name.split(" ")[0]}
-              </MotionButton>
-            ))}
-          </StaggerGroup>
+          <div className="mb-3 flex items-baseline justify-between gap-2">
+            <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--accent)]">Theme palette</p>
+            <span className="flex shrink-0 items-center gap-1 font-sans text-[9.5px] uppercase tracking-wider text-[var(--text-faint)]">
+              <span aria-hidden>{isDark ? "☾" : "☼"}</span>
+              {isDark ? "Dark" : "Light"} mode
+            </span>
+          </div>
+          <div className="grid grid-cols-3 gap-1.5">
+            {themes.map((t, i) => {
+              const active = theme === t.id;
+              // Seven themes in three columns leave one card on the final row;
+              // centre it in the middle column so no oversized card or lopsided
+              // gap appears between the other themes and Jelly.
+              const isLast = i === themes.length - 1;
+              return (
+                <MotionButton
+                  key={t.id}
+                  type="button"
+                  onClick={() => { setTheme(t.id); setMenuOpen(false); }}
+                  aria-pressed={active}
+                  aria-label={`Use ${t.name} theme`}
+                  title={t.name}
+                  className={`relative flex min-h-[68px] w-full flex-col items-center justify-center gap-1.5 rounded-xl border p-2 font-sans transition-colors duration-200 touch-manipulation ${isLast ? "col-start-2" : ""} ${
+                    active
+                      ? "border-[var(--accent)] bg-[var(--accent-soft)]"
+                      : "border-[var(--border-color)] hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]"
+                  }`}
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.97 }}
+                >
+                  {active && (
+                    <span className="absolute right-1.5 top-1.5 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-[var(--accent)] text-[8px] font-bold leading-none text-[var(--bg-primary)]" aria-hidden>
+                      ✓
+                    </span>
+                  )}
+                  <span
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-black/10 text-[14px] leading-none shadow-[0_2px_8px_rgba(0,0,0,0.18)] ${t.kind === "dark" ? "text-white/90" : "text-black/55"}`}
+                    style={{
+                      backgroundColor: t.previewColor,
+                      ...(active
+                        ? { boxShadow: "0 0 0 2px var(--bg-card), 0 0 0 4px var(--accent)" }
+                        : {}),
+                    }}
+                    aria-hidden
+                  >
+                    {t.icon}
+                  </span>
+                  <span className={`w-full truncate text-center text-[9.5px] font-semibold leading-tight ${active ? "text-[var(--accent)]" : "text-[var(--text-primary)]"}`}>
+                    {t.shortName}
+                  </span>
+                </MotionButton>
+              );
+            })}
+          </div>
         </div>
 
         <div className="mt-auto border-t border-[var(--border-color)] pt-5">

@@ -14,6 +14,8 @@ export type Theme =
 interface ThemeMeta {
   id: Theme;
   name: string;
+  /** Compact label used where space is tight, e.g. the mobile theme palette. */
+  shortName: string;
   icon: string;
   previewColor: string;
   kind: "light" | "dark";
@@ -28,13 +30,13 @@ interface ThemeContextType {
 }
 
 const THEMES: ThemeMeta[] = [
-  { id: "cream", name: "Karutoki Cream", icon: "☼", previewColor: "#F4EFE3", kind: "light" },
-  { id: "moonlit", name: "Moonlit Ink", icon: "☾", previewColor: "#141118", kind: "dark" },
-  { id: "bordeaux", name: "Bordeaux Bloom", icon: "❀", previewColor: "#f9e9ed", kind: "light" },
-  { id: "mulberry", name: "Mulberry Reverie", icon: "❧", previewColor: "#3a1723", kind: "dark" },
-  { id: "matcha", name: "Matcha Calm", icon: "🍃", previewColor: "#EDF2E1", kind: "light" },
-  { id: "coffee", name: "Coffeehouse Ink", icon: "☕", previewColor: "#e9dcc7", kind: "light" },
-  { id: "jelly", name: "Jelly Drift", icon: "🎐", previewColor: "#c9a3e8", kind: "dark" },
+  { id: "cream", name: "Karutoki Cream", shortName: "Cream", icon: "☼", previewColor: "#F4EFE3", kind: "light" },
+  { id: "moonlit", name: "Moonlit Ink", shortName: "Moonlit", icon: "☾", previewColor: "#141118", kind: "dark" },
+  { id: "bordeaux", name: "Bordeaux Bloom", shortName: "Bordeaux", icon: "❀", previewColor: "#f9e9ed", kind: "light" },
+  { id: "mulberry", name: "Mulberry Reverie", shortName: "Mulberry", icon: "❧", previewColor: "#3a1723", kind: "dark" },
+  { id: "matcha", name: "Matcha Calm", shortName: "Matcha", icon: "🍃", previewColor: "#EDF2E1", kind: "light" },
+  { id: "coffee", name: "Coffeehouse Ink", shortName: "Coffee", icon: "☕", previewColor: "#e9dcc7", kind: "light" },
+  { id: "jelly", name: "Jelly Drift", shortName: "Jelly", icon: "🎐", previewColor: "#c9a3e8", kind: "dark" },
 ];
 
 const VALID = THEMES.map((t) => t.id);
