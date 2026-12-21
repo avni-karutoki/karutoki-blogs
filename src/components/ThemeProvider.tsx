@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 
 export type Theme =
   | "cream"
@@ -66,6 +66,21 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<Theme>("cream");
   const [mounted, setMounted] = useState(false);
 
+  // Theme changes can be triggered from several controls (the day/night
+  // button, the desktop dropdown, the mobile palette). Remember where the last
+  // pointer went down so every one of them can reveal from the right spot.
+  const pointerRef = useRef<{ x: number; y: number } | null>(null);
+  const firstApplyRef = useRef(true);
+  const transitioningRef = useRef(false);
+
+  useEffect(() => {
+    const remember = (e: PointerEvent) => {
+      pointerRef.current = { x: e.clientX, y: e.clientY };
+    };
+    document.addEventListener("pointerdown", remember, { passive: true, capture: true });
+    return () => document.removeEventListener("pointerdown", remember, true);
+  }, []);
+
   useEffect(() => {
     // The DOM/localStorage theme is browser-only; hydrate it after mount.
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -77,16 +92,53 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     if (!mounted) return;
     const root = document.documentElement;
     const kind = THEMES.find((t) => t.id === theme)?.kind ?? "light";
-    root.classList.add("theming");
-    root.setAttribute("data-theme", theme);
-    root.style.colorScheme = kind === "dark" ? "dark" : "light";
-    try {
-      localStorage.setItem("karutoki-theme", theme);
-    } catch {
-      /* ignore */
+
+    const apply = () => {
+      root.setAttribute("data-theme", theme);
+      root.style.colorScheme = kind === "dark" ? "dark" : "light";
+      try {
+        localStorage.setItem("karutoki-theme", theme);
+      } catch {
+        /* ignore */
+      }
+    };
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const canReveal =
+      !firstApplyRef.current &&
+      !reduced &&
+      !transitioningRef.current &&
+      typeof document.startViewTransition === "function";
+
+    if (!canReveal) {
+      // First paint and browsers without the API keep the old soft colour fade.
+      root.classList.add("theming");
+      apply();
+      firstApplyRef.current = false;
+      const t = window.setTimeout(() => root.classList.remove("theming"), 500);
+      return () => window.clearTimeout(t);
     }
-    const t = window.setTimeout(() => root.classList.remove("theming"), 500);
-    return () => window.clearTimeout(t);
+
+    // Same circular reveal as the Karutoki portfolio: the new theme opens from
+    // the control that was pressed while the old one blurs away behind it.
+    const { x, y } = pointerRef.current ?? {
+      x: window.innerWidth / 2,
+      y: window.innerHeight / 2,
+    };
+    const radius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+    root.style.setProperty("--theme-x", `${x}px`);
+    root.style.setProperty("--theme-y", `${y}px`);
+    root.style.setProperty("--theme-r", `${radius}px`);
+    root.classList.add("theme-transition");
+    transitioningRef.current = true;
+    const vt = document.startViewTransition(apply);
+    vt.finished.finally(() => {
+      root.classList.remove("theme-transition");
+      transitioningRef.current = false;
+    });
   }, [theme, mounted]);
 
   const setTheme = useCallback((next: Theme) => setThemeState(next), []);

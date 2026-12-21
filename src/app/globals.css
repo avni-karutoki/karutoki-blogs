@@ -204,6 +204,44 @@ html.theming *::after {
     fill 0.45s ease, stroke 0.45s ease !important;
 }
 
+/* ————— Theme switch — circular reveal (same as the portfolio) —————
+   The new theme opens as a circle from the pressed control while the old
+   view blurs out beneath it. Fallback above keeps the soft colour fade for
+   browsers without the View Transition API. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+html.theme-transition::view-transition-new(root) {
+  animation: themeReveal 1.25s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+html.theme-transition::view-transition-old(root) {
+  animation: themeBlurOut 1.25s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+html.theme-transition body { transition: none !important; }
+@keyframes themeReveal {
+  from {
+    clip-path: circle(0px at var(--theme-x, 50%) var(--theme-y, 50%));
+    filter: blur(14px);
+  }
+  60% { filter: blur(5px); }
+  to {
+    clip-path: circle(var(--theme-r, 150vmax) at var(--theme-x, 50%) var(--theme-y, 50%));
+    filter: blur(0);
+  }
+}
+@keyframes themeBlurOut {
+  from { filter: blur(0); }
+  to { filter: blur(7px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.theme-transition::view-transition-new(root),
+  html.theme-transition::view-transition-old(root) { animation: none; }
+}
+
 body {
   background-color: var(--bg-primary);
   /* The doodle layer rides on the document background, so the tiles scroll
