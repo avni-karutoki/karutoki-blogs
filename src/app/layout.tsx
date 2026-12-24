@@ -13,6 +13,7 @@ import ScrollProgressBar from "@/components/ScrollProgressBar";
 import CursorDog from "@/components/CursorDog";
 import IntroSplash from "@/components/IntroSplash";
 import MusicRope from "@/components/MusicRope";
+import GlowCursorLayer from "@/components/GlowCursorLayer";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import { Analytics } from "@vercel/analytics/next";
 
@@ -103,6 +104,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <ScrollToTop />
             <MusicRope />
             <CursorDog />
+            {/* React Bits Glow Cursor — a themed light/ink trail behind the page */}
+            <GlowCursorLayer />
           </SearchProvider>
         </ThemeProvider>
         <Analytics />

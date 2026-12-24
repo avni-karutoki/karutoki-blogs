@@ -8,6 +8,7 @@ import QuoteMarquee from "@/components/home/QuoteMarquee";
 import CategoryTrio from "@/components/home/CategoryTrio";
 import InkTrail from "@/components/InkTrail";
 import NightSky from "@/components/home/NightSky";
+import AmbientBackdrop from "@/components/home/AmbientBackdrop";
 import FilmRoll from "@/components/home/FilmRoll";
 import { createPublicClient as createClient } from "@/lib/supabase/server";
 import { DEFAULT_ABOUT, DEFAULT_HERO, getSiteSetting } from "@/lib/site";
@@ -87,6 +88,8 @@ export default async function HomePage() {
 
   return (
     <div>
+      {/* three.js dust motes drifting behind the whole homepage */}
+      <AmbientBackdrop />
       <Hero hero={hero} featured={posts} counts={counts} />
 
       <QuoteMarquee writings={marqueeLines} />

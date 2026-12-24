@@ -15,7 +15,7 @@
 ## ✍️ What's inside
 
 ### The reading site
-- **Home** — hero with an auto-cycling **photo slideshow** (curated in the dashboard; every slide can link to a writing, e.g. clicking a picture opens the poem it belongs to), featured shelf, category counts, about preview, newsletter
+- **Home** — hero with an auto-cycling **photo slideshow** (curated in the dashboard; every slide can link to a writing, e.g. clicking a picture opens the poem it belongs to), a **three.js ambient backdrop** (three depth layers of ink dust drifting behind the whole page, themed per palette, pointer/scroll parallax), featured shelf, category counts, about preview, newsletter
 - **Category shelves** — `/poems`, `/blogs`, `/midnight-talks`, plus the all-writings list `/writings` (filterable by category)
 - **Writing pages** (`/writings/[slug]`) — reading progress bar, adjustable font size, **likes with burst animation**, view counters, share buttons, prev/next navigation, related readings
 - **Archive** — a **vertical timeline**: one long thread with year medallions, month seals and entries alternating left/right around the spine, each with its cover thumbnail and a big vintage day stamp
@@ -36,6 +36,7 @@
 
 ### Craft details
 - **7 paper-like themes** (Cream, Moonlit Ink, Bordeaux Bloom, Mulberry Reverie, Matcha, Coffeehouse Ink, Jelly Drift) + day/night toggle — applied pre-hydration so there is no theme flash
+- **React Bits Glow Cursor** — a theme-aware WebGL fluid trail follows the pointer across the whole site (above the page content and sticky navbar, under menus/search). On dark paper it glows with `screen` blending; on light paper it reads as a tinted ink wash with `multiply` so text stays legible. Desktop fine-pointer only; unmounts in quiet mode and reduced motion, idles when the pointer rests.
 - Announcement bar, page transitions, scroll reveals, cursor dot trail, a hanging music charm, scroll progress bar — all transform-only, `prefers-reduced-motion` respected throughout
 - Dark-mode-first emoji/typography guardrails; mobile layouts tighten without losing the timeline/slideshow feel
 
@@ -48,6 +49,8 @@
 | Framework | **Next.js 16** (App Router, Turbopack), **React 19**, TypeScript |
 | Styling | **Tailwind CSS v4** — theme tokens in `globals.css` (`@theme inline`), no config file |
 | Animation | **Framer Motion 11** |
+| 3D ambience | **three.js** (lazy-loaded, WebGL `gl.POINTS` dust on the homepage — no textures, pauses on hidden tab / quiet mode, still frame under reduced motion) |
+| Cursor fluid | **React Bits GlowCursor** (adapted, MIT — WebGL2 GPU fluid + bloom, themed with CSS accent variables, idle-suspending) |
 | Backend | **Supabase** — Postgres + RLS, Auth, Storage (`post-images` bucket) |
 | Email | **Resend** (newsletter broadcast, optional) |
 | Hosting | Vercel-style pull deploys — every push to `main` goes live |

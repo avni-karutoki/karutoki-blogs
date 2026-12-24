@@ -1178,6 +1178,47 @@ body::after {
   background: radial-gradient(120% 90% at 50% 40%, transparent 60%, var(--vignette) 100%);
 }
 
+/* ————— Homepage 3D ambient backdrop (three.js: AmbientBackdrop) —————
+   A fixed WebGL dust layer sandwiched between the paper texture (body::before,
+   also z -1, painted earlier) and the page content. Appended to <body> only
+   while the homepage is mounted, so every other route is untouched. */
+.home-ambient-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.6s ease;
+  transform: translateZ(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-ambient-canvas {
+    transition: none;
+  }
+}
+
+/* ————— React Bits Glow Cursor (GlowCursor + GlowCursorLayer) —————
+   A theme-aware WebGL fluid light that trails the pointer on fine-pointer
+   desktops. Z 56 puts it above the page content AND the sticky navbar (z 50),
+   so the trail sweeps over the nav options instead of hiding behind them,
+   while menus/search/page veils (60+) still sit on top. Blend modes are
+   chosen so nothing is ever obscured: `multiply` tints light paper like ink
+   (text stays legible), `screen` adds moonlight on dark paper. The layer
+   simply unmounts in quiet mode / reduced motion / on touch. */
+.glow-cursor__canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 56;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
 /* NOTE: `content-visibility: auto` was previously applied to .vintage-card to
    skip off-screen rendering. It caused layout shift — cards collapsed to a
    320px placeholder and snapped to their real height on scroll, which
