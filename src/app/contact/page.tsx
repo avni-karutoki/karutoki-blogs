@@ -56,7 +56,7 @@ function MailIcon() {
 }
 
 const socials = [
-  { label: "Instagram", handle: "@avni.karutoki", href: "https://www.instagram.com/avni.karutoki/", Icon: InstagramIcon },
+  { label: "Instagram", handle: "@karutoki.tales", href: "https://www.instagram.com/karutoki.tales?lqvp=ZDNlZDc0MzIxNw==", Icon: InstagramIcon },
   { label: "LinkedIn", handle: "in/avni-karutoki", href: "https://www.linkedin.com/in/avni-karutoki", Icon: LinkedInIcon },
   { label: "Medium", handle: "@goelavni01", href: "https://medium.com/@goelavni01", Icon: MediumIcon },
   { label: "Substack", handle: "@karutoki", href: "https://substack.com/@karutoki", Icon: SubstackIcon },

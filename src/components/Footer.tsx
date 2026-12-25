@@ -45,7 +45,7 @@ function XIcon() {
 }
 
 const socials = [
-  { label: "Instagram", href: "https://www.instagram.com/avni.karutoki/", Icon: InstagramIcon },
+  { label: "Instagram", href: "https://www.instagram.com/karutoki.tales?lqvp=ZDNlZDc0MzIxNw==", Icon: InstagramIcon },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/avni-karutoki", Icon: LinkedInIcon },
   { label: "Medium", href: "https://medium.com/@goelavni01", Icon: MediumIcon },
   { label: "Substack", href: "https://substack.com/@karutoki", Icon: SubstackIcon },
