@@ -1,7 +1,15 @@
+import type { Metadata } from "next";
+import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
 import Swirl from "@/components/Swirl";
-import Reveal, { SpringReveal } from "@/components/Reveal";
+import Reveal from "@/components/Reveal";
 import { FloatingElement } from "@/components/ScrollAnimations";
+
+export const metadata: Metadata = {
+  title: "Contact — Karutoki",
+  description:
+    "A thought, a question, or something you've been carrying — write a letter to the desk. Every note reaches Avni aka Karutoki.",
+};
 
 /* the same doorways as the footer, given their own rail here */
 function InstagramIcon() {
@@ -55,135 +63,139 @@ function MailIcon() {
   );
 }
 
-const socials = [
-  { label: "Instagram", handle: "@karutoki.tales", href: "https://www.instagram.com/karutoki.tales?lqvp=ZDNlZDc0MzIxNw==", Icon: InstagramIcon },
-  { label: "LinkedIn", handle: "in/avni-karutoki", href: "https://www.linkedin.com/in/avni-karutoki", Icon: LinkedInIcon },
-  { label: "Medium", handle: "@goelavni01", href: "https://medium.com/@goelavni01", Icon: MediumIcon },
-  { label: "Substack", handle: "@karutoki", href: "https://substack.com/@karutoki", Icon: SubstackIcon },
-  { label: "X", handle: "@avnikarutoki", href: "https://x.com/avnikarutoki", Icon: XIcon },
+const doorways = [
+  { label: "Instagram", handle: "@karutoki.tales", href: "https://www.instagram.com/karutoki.tales?lqvp=ZDNlZDc0MzIxNw==", Icon: InstagramIcon, external: true, arrow: "↗" },
+  { label: "LinkedIn", handle: "in/avni-karutoki", href: "https://www.linkedin.com/in/avni-karutoki", Icon: LinkedInIcon, external: true, arrow: "↗" },
+  { label: "Medium", handle: "@goelavni01", href: "https://medium.com/@goelavni01", Icon: MediumIcon, external: true, arrow: "↗" },
+  { label: "Substack", handle: "@karutoki", href: "https://substack.com/@karutoki", Icon: SubstackIcon, external: true, arrow: "↗" },
+  { label: "X", handle: "@avnikarutoki", href: "https://x.com/avnikarutoki", Icon: XIcon, external: true, arrow: "↗" },
+  { label: "Email", handle: "karutokiblogs@gmail.com", href: "mailto:karutokiblogs@gmail.com", Icon: MailIcon, external: false, arrow: "→" },
 ];
+
+/* a wavy cancellation mark that sits under the postage stamp */
+function CancellationMark() {
+  return (
+    <svg className="contact-cancellation" viewBox="0 0 120 48" fill="none" aria-hidden="true">
+      <path d="M2 14 C16 4 28 24 42 14 S68 4 82 14 S108 24 122 14" />
+      <path d="M2 24 C16 14 28 34 42 24 S68 14 82 24 S108 34 122 24" />
+      <path d="M2 34 C16 24 28 44 42 34 S68 24 82 34 S108 44 122 34" />
+    </svg>
+  );
+}
 
 export default function ContactPage() {
   return (
-    <div className="relative mx-auto max-w-5xl px-6 py-14">
+    <div className="relative mx-auto max-w-5xl px-5 pb-16 pt-12 sm:px-6 sm:pb-20 sm:pt-14">
       {/* a couple of ink blooms, like the rest of the site */}
       <FloatingElement amplitude={22} duration={9} delay={0} className="absolute -top-12 -right-8 h-28 w-28 rounded-full bg-[var(--accent-soft)] blur-2xl opacity-35"><div /></FloatingElement>
       <FloatingElement amplitude={16} duration={13} delay={1.2} className="absolute -bottom-10 -left-10 h-24 w-24 rounded-full bg-[var(--accent-soft)] blur-2xl opacity-30"><div /></FloatingElement>
 
+      {/* ————— header ————— */}
       <Reveal>
-        <div className="text-center">
+        <header className="text-center">
           <p className="eyebrow">Contact</p>
           <h1 className="mt-2">Let&apos;s talk, shall we?</h1>
-          <p className="lead mx-auto mt-3 max-w-md">
-            Have a thought, a question, or just something you want to say? My inbox is open.
+          <p className="lead mx-auto mt-3 max-w-lg">
+            A thought, a question, or something you&apos;ve been carrying — write it here.
+            Every letter lands on my desk, and I read each one myself.
           </p>
-          <div className="mt-4 flex justify-center">
+          <div className="mt-5 flex justify-center">
             <Swirl className="text-[var(--accent)]" />
+          </div>
+        </header>
+      </Reveal>
+
+      {/* ————— one sheet of stationery: note & doorways on the left, letter on the right ————— */}
+      <Reveal delay={0.08} className="relative mt-12">
+        {/* the postage stamp, tilted on the corner of the sheet */}
+        <div className="contact-stamp" aria-hidden="true">
+          <div className="contact-stamp__inner">
+            <span className="contact-stamp__glyph">K</span>
+            <span className="contact-stamp__rule" />
+            <span className="contact-stamp__caption">Karutoki</span>
+          </div>
+        </div>
+
+        <div className="contact-sheet">
+          {/* letterhead */}
+          <div className="contact-letterhead flex items-center justify-between gap-4 border-b border-[var(--border-color)] px-5 py-4 pr-24 sm:px-9 sm:py-5 sm:pr-36">
+            <Link href="/" className="group inline-flex items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 rotate-45 items-center justify-center border border-[var(--text-heading)] shadow-sm transition-colors duration-300 group-hover:border-[var(--accent)]">
+                <span className="-rotate-45 font-script text-base text-[var(--text-heading)]">K</span>
+              </span>
+              <span>
+                <span className="block font-sans text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--text-heading)]">
+                  Karutoki Blogs
+                </span>
+                <span className="block font-script text-lg leading-tight text-[var(--text-muted)]">
+                  from the desk of Avni
+                </span>
+              </span>
+            </Link>
+            <CancellationMark />
+          </div>
+
+          <div className="grid lg:grid-cols-[300px_minmax(0,1fr)]">
+            {/* left rail — the note behind the desk. Below the form on small screens. */}
+            <aside className="contact-rail order-2 border-t border-[var(--border-color)] px-5 py-6 sm:px-8 sm:py-7 lg:order-1 lg:border-r lg:border-t-0 lg:px-7 lg:py-8">
+              <p className="eyebrow">A note from the desk</p>
+              <p className="mt-3 text-[1.15rem] italic leading-[1.65] text-[var(--text-muted)]">
+                <span className="font-serif">
+                  Tell me about a line that stayed with you, a question you can&apos;t put down,
+                  or simply how your day is going. There&apos;s no wrong reason to write.
+                </span>
+              </p>
+              <p className="mt-2 text-[2.1rem] leading-none text-[var(--accent)]">
+                <span className="font-script">— Avni</span>
+              </p>
+
+              <div aria-hidden className="my-5 h-px w-full bg-gradient-to-r from-[var(--border-color)] to-transparent" />
+
+              <p className="eyebrow">Elsewhere</p>
+              <ul className="mt-2.5 space-y-0.5">
+                {doorways.map(({ label, handle, href, Icon, external, arrow }) => (
+                  <li key={label}>
+                    <a
+                      href={href}
+                      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      className="contact-door group"
+                    >
+                      <span className="contact-door__icon">
+                        <Icon />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-sans text-[9.5px] font-semibold uppercase tracking-[0.2em] text-[var(--text-faint)]">
+                          {label}
+                        </span>
+                        <span className="block truncate font-sans text-[13px] font-medium leading-snug text-[var(--text-muted)] transition-colors duration-300 group-hover:text-[var(--text-heading)]">
+                          {handle}
+                        </span>
+                      </span>
+                      <span aria-hidden className="contact-door__arrow font-sans text-[13px] text-[var(--accent)]">
+                        {arrow}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+
+              <p className="mt-4 flex items-center gap-2 font-sans text-[11px] text-[var(--text-faint)]">
+                <span aria-hidden className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
+                Usually answered within a few days.
+              </p>
+            </aside>
+
+            {/* right — the letter itself */}
+            <div className="order-1 flex px-5 py-7 sm:px-8 sm:py-9 lg:order-2 lg:px-10">
+              <ContactForm />
+            </div>
           </div>
         </div>
       </Reveal>
 
-      {/* the desk: who is on the left, the letter box to the right */}
-      <div className="mt-10 grid items-start gap-8 lg:grid-cols-[0.85fr_1.15fr]">
-        {/* ————— left rail: the who behind the desk ————— */}
-        <Reveal delay={0.06}>
-          <div className="vintage-card relative p-7 text-center lg:text-left">
-            {/* the mark, drifting gently */}
-            <div className="flex items-center justify-center gap-3 lg:justify-start">
-              <span className="animate-float inline-flex h-11 w-11 rotate-45 items-center justify-center border border-[var(--text-heading)] shadow-sm">
-                <span className="-rotate-45 font-script text-base text-[var(--text-heading)]">K</span>
-              </span>
-              <span className="text-left">
-                <span className="block font-sans text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--text-heading)]">
-                  Karutoki Blogs
-                </span>
-                <span className="block font-script text-xl leading-tight text-[var(--text-muted)]">
-                  words for the things left unsaid
-                </span>
-              </span>
-            </div>
-
-            <div className="my-6 h-px w-full bg-gradient-to-r from-transparent via-[var(--border-color)] to-transparent lg:via-[var(--border-color)]" />
-
-            <p className="eyebrow text-center lg:text-left">Find me here</p>
-
-            {/* social buttons */}
-            <div className="mt-4 flex justify-center gap-3 lg:justify-start">
-              {socials.map(({ label, href, Icon }, i) => (
-                <SpringReveal
-                  key={label}
-                  delay={0.15 + i * 0.07}
-                  y={12}
-                  whileHover={{ y: -3 }}
-                  viewportMargin="0px"
-                >
-                  <a
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={label}
-                    title={label}
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-muted)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent)] hover:text-[var(--accent)] hover:shadow-[var(--shadow-card)]"
-                  >
-                    <Icon />
-                  </a>
-                </SpringReveal>
-              ))}
-            </div>
-
-            {/* the account ids, one quiet row each */}
-            <ul className="mt-5 space-y-2.5">
-              {socials.map(({ label, handle, href, Icon }, i) => (
-                <li key={label}>
-                  <SpringReveal delay={0.3 + i * 0.06} y={10} viewportMargin="0px">
-                    <a
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group flex items-center justify-center gap-2.5 rounded-lg border border-transparent px-2 py-1.5 font-sans text-[12.5px] text-[var(--text-muted)] transition-all duration-300 hover:border-[var(--border-color)] hover:bg-[var(--accent-soft)] hover:text-[var(--text-heading)] lg:justify-start"
-                    >
-                      <span className="text-[var(--accent)] transition-transform duration-300 group-hover:scale-110">
-                        <Icon />
-                      </span>
-                      <span className="font-semibold">{label}</span>
-                      <span aria-hidden className="text-[var(--text-faint)]">·</span>
-                      <span className="transition-colors duration-300 group-hover:text-[var(--accent)]">{handle}</span>
-                    </a>
-                  </SpringReveal>
-                </li>
-              ))}
-              <li>
-                <SpringReveal delay={0.55} y={10} viewportMargin="0px">
-                  <a
-                    href="mailto:karutokiblogs@gmail.com"
-                    className="group flex items-center justify-center gap-2.5 rounded-lg border border-transparent px-2 py-1.5 font-sans text-[12.5px] text-[var(--text-muted)] transition-all duration-300 hover:border-[var(--border-color)] hover:bg-[var(--accent-soft)] hover:text-[var(--text-heading)] lg:justify-start"
-                  >
-                    <span className="text-[var(--accent)] transition-transform duration-300 group-hover:scale-110">
-                      <MailIcon />
-                    </span>
-                    <span className="font-semibold">Email</span>
-                    <span aria-hidden className="text-[var(--text-faint)]">·</span>
-                    <span className="transition-colors duration-300 group-hover:text-[var(--accent)]">karutokiblogs@gmail.com</span>
-                  </a>
-                </SpringReveal>
-              </li>
-            </ul>
-
-            <p className="mt-6 border-t border-[var(--border-color)] pt-4 text-center font-serif text-sm italic text-[var(--text-muted)] lg:text-left">
-              A quiet desk, a cup of coffee, and a little time to write back.
-            </p>
-          </div>
-        </Reveal>
-
-        {/* ————— right: the letter box, nudged a little right ————— */}
-        <Reveal delay={0.14} className="lg:ml-3">
-          <ContactForm className="desk-letter" />
-        </Reveal>
-      </div>
-
       <Reveal>
-        <p className="mt-12 text-center font-serif text-lg italic text-[var(--text-muted)]">
-          Words are better, when they&apos;re shared.
+        <p className="mt-12 text-center text-lg italic text-[var(--text-muted)]">
+          <span className="font-serif">Words are better, when they&apos;re shared.</span>
         </p>
       </Reveal>
     </div>

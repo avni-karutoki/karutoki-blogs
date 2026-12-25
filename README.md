@@ -22,7 +22,7 @@
 - **Tags** (`/tags`, `/tags/[tag]`) and **full-text search** — both in-page and a global `Ctrl/Cmd + K` overlay
 - **About** — markdown-formatted bio in a round layered portrait frame with an orbit ring, plus a *"Scraps from the desk"* polaroid gallery
 - **Comments on every writing** — public threads under each page ("In the margins"): visitors comment and **reply to each other**, everyone reads the whole conversation; no login needed; loaded client-side so they stay fresh on cached pages
-- **Contact** — message form feeding a private inbox; newsletter subscription
+- **Contact** — a stationery-style letter sheet (note from the desk, social doorways, message form with subject chips) ending in a wax-seal "Sealed & sent." card, feeding a private inbox; newsletter subscription
 
 ### The admin studio (`/admin`, login-gated)
 - **Overview** — published / drafts / scheduled / likes / views / unread-inbox metrics

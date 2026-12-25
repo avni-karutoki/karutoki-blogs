@@ -698,6 +698,16 @@ button {
 .field-box:hover:not(:focus) {
   border-color: var(--text-faint);
 }
+/* The form fields already show focus with their ink underline / border + soft
+   ring; skip the global outer outline so a focused field never doubles up. */
+.field-underline:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 1px 0 0 var(--accent);
+}
+.field-box:focus-visible {
+  outline: none;
+}
 
 /* ————— Keyframes ————— */
 @keyframes fade-in {
@@ -2787,30 +2797,197 @@ html:not(.js) .intro-splash {
   .marquee-track, .marquee-spark, .night .stars span, .type-caret { animation: none !important; }
 }
 
-/* ————— Contact page: chips, wax seal ————— */
+/* ————— Contact page: the stationery sheet, chips, wax seal ————— */
+/* one sheet of paper holding the note, doorways and letter together */
+.contact-sheet {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: 22px;
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card);
+}
+/* a thin ribbon of ink along the top edge, like a letterhead rule */
+.contact-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 30%, transparent) 55%, transparent 92%);
+}
+
+/* the postage stamp — paper rectangle, dashed edge, resting on the corner */
+.contact-stamp {
+  position: absolute;
+  top: -24px;
+  right: 22px;
+  z-index: 4;
+  display: flex;
+  width: 76px;
+  height: 90px;
+  padding: 5px;
+  pointer-events: none;
+  border: 1.5px dashed color-mix(in srgb, var(--accent) 70%, var(--border-color));
+  border-radius: 4px;
+  background: var(--bg-card);
+  box-shadow: 0 12px 22px -14px rgba(0, 0, 0, 0.45);
+  transform: rotate(4deg);
+}
+.contact-stamp__inner {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: 2px;
+  background: linear-gradient(150deg, var(--accent-soft), transparent 72%);
+}
+.contact-stamp__glyph {
+  font-family: var(--font-caveat), cursive;
+  font-size: 2.15rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--accent);
+}
+.contact-stamp__rule {
+  display: block;
+  width: 26px;
+  height: 1px;
+  background: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.contact-stamp__caption {
+  font-family: var(--font-inter), ui-sans-serif, sans-serif;
+  font-size: 6.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+@media (max-width: 639.98px) {
+  .contact-stamp { top: -18px; right: 16px; width: 64px; height: 78px; }
+  .contact-stamp__glyph { font-size: 1.85rem; }
+  .contact-stamp__caption { font-size: 5.5px; }
+}
+
+/* wavy cancellation lines trailing off the stamp (desktop only) */
+.contact-cancellation {
+  position: absolute;
+  top: 20px;
+  right: 66px;
+  width: 112px;
+  height: 44px;
+  color: var(--accent);
+  opacity: 0.28;
+  pointer-events: none;
+}
+.contact-cancellation path {
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+@media (max-width: 639.98px) {
+  .contact-cancellation { display: none; }
+}
+
+/* left rail — a faint margin wash fading down the paper */
+.contact-rail {
+  background: linear-gradient(180deg, var(--accent-soft) 0%, transparent 55%);
+}
+
+/* one doorway to elsewhere: icon medallion, label, handle, quiet arrow */
+.contact-door {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 -0.5rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: 12px;
+  transition: background-color 0.3s ease;
+}
+.contact-door__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--accent);
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+.contact-door__icon svg {
+  width: 15px;
+  height: 15px;
+}
+.contact-door__arrow {
+  opacity: 0;
+  transform: translate(-3px, 3px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.contact-door:hover {
+  background: var(--accent-soft);
+}
+.contact-door:hover .contact-door__icon {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg-primary);
+  transform: rotate(-6deg);
+}
+.contact-door:hover .contact-door__arrow,
+.contact-door:focus-visible .contact-door__arrow {
+  opacity: 0.9;
+  transform: translate(0, 0);
+}
+
+/* form labels — a touch darker than the eyebrow so fields stay readable */
+.contact-label {
+  display: block;
+  font-family: var(--font-inter), ui-sans-serif, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+/* the message sits on a slightly recessed sheet of paper */
+.contact-message {
+  min-height: 148px;
+  background: color-mix(in srgb, var(--bg-primary) 45%, transparent);
+  resize: vertical;
+}
+
+/* subject chips — ink pill when chosen, accent outline on hover */
 .contact-chip {
   border: 1px solid var(--border-color);
   border-radius: 999px;
-  padding: 6px 14px;
+  padding: 5px 13px;
   font-family: var(--font-sans, sans-serif);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   color: var(--text-muted);
-  background: var(--bg-card);
-  transition: all 0.25s ease;
+  background: transparent;
+  transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
 }
 .contact-chip:hover {
   border-color: var(--accent);
   color: var(--accent);
+  background: var(--accent-soft);
   transform: translateY(-1px);
 }
 .contact-chip:active {
-  transform: translateY(1px) scale(0.95);
+  transform: translateY(0) scale(0.96);
 }
-.contact-chip--active {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  color: var(--accent);
+.contact-chip--active,
+.contact-chip--active:hover {
+  border-color: var(--text-heading);
+  background: var(--text-heading);
+  color: var(--bg-primary);
   animation: chip-settle 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 @keyframes chip-settle {
@@ -2819,22 +2996,31 @@ html:not(.js) .intro-splash {
   100% { transform: scale(1); }
 }
 
+/* error note — red mixed toward the theme ink so it reads on light & dark */
+.contact-error {
+  color: color-mix(in srgb, #e5484d 72%, var(--text-heading));
+  background: color-mix(in srgb, #e5484d 9%, transparent);
+  border: 1px solid color-mix(in srgb, #e5484d 28%, transparent);
+}
+
+/* the sealed letter that replaces the form after sending */
+.contact-sealed {
+  animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 /* the wax seal that stamps down on the thank-you card */
 .contact-seal {
-  position: absolute;
-  top: -26px;
-  left: 50%;
-  width: 58px;
-  height: 58px;
-  margin-left: -29px;
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 62px;
+  height: 62px;
   border-radius: 999px;
-  background: var(--accent);
+  background: radial-gradient(circle at 34% 28%, color-mix(in srgb, var(--accent) 82%, #fff), var(--accent) 58%);
   color: var(--bg-card);
-  box-shadow: 0 4px 14px var(--accent-soft), 0 0 0 3px var(--bg-card) inset;
-  transform-origin: 50% -40px;
+  box-shadow: 0 10px 22px -8px color-mix(in srgb, var(--accent) 55%, transparent),
+    0 0 0 3px var(--bg-card) inset, 0 0 0 4.5px var(--accent) inset;
   rotate: -8deg;
   animation: seal-stamp 0.6s cubic-bezier(0.2, 1.8, 0.3, 1) 0.25s backwards;
 }
@@ -2848,22 +3034,22 @@ html:not(.js) .intro-splash {
   100% { opacity: 1; transform: scale(1) rotate(-8deg); }
 }
 
-/* the "RECEIVED · date" postmark under the seal */
+/* the "RECEIVED · date" postmark under the seal, flanked by short rules */
 .contact-postmark {
-  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
   opacity: 0;
   animation: postmark-in 0.5s ease 0.7s forwards;
 }
-.contact-postmark::before, .contact-postmark::after {
+.contact-postmark::before,
+.contact-postmark::after {
   content: "";
-  position: absolute;
-  top: 50%;
-  width: 28px;
+  flex-shrink: 0;
+  width: 26px;
   height: 1px;
   background: var(--border-color);
 }
-.contact-postmark::before { right: calc(50% + 88px); }
-.contact-postmark::after { left: calc(50% + 88px); }
 @keyframes postmark-in {
   from { opacity: 0; letter-spacing: 0.4em; }
   to { opacity: 1; letter-spacing: 0.25em; }
@@ -2885,36 +3071,6 @@ html:not(.js) .intro-splash {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* the whole letter box on the contact desk — laid down with a tilt that
-   settles flat, then lives on: the vintage-card hover lift handles the
-   rest (fill backwards so hover transforms keep working after settling) */
-.desk-letter {
-  position: relative;
-  overflow: hidden;
-  animation: letter-settle 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.45s backwards;
-}
-@keyframes letter-settle {
-  from { transform: rotate(1.3deg) translateY(-12px); }
-  to { transform: rotate(0deg) translateY(0); }
-}
-/* an occasional sheen crossing the paper, like light off a window */
-.desk-letter::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 120px;
-  transform: skewX(-16deg);
-  background: linear-gradient(100deg, transparent, rgba(255, 252, 244, 0.10) 50%, transparent);
-  pointer-events: none;
-  animation: letter-glint 7.5s ease-in-out 2.2s infinite;
-}
-@keyframes letter-glint {
-  0% { left: -32%; }
-  42% { left: 132%; }
-  100% { left: 132%; }
-}
-
 /* while the envelope is being sealed, the button breathes */
 .btn-ink:disabled {
   cursor: wait;
@@ -2925,7 +3081,7 @@ html:not(.js) .intro-splash {
   50% { opacity: 0.55; }
 }
 
-/* when a letter wouldn't leave — the box shudders */
+/* when a letter wouldn't leave — the note shudders */
 .pen-shake {
   animation: pen-shake 0.5s ease both;
 }
@@ -2939,12 +3095,15 @@ html:not(.js) .intro-splash {
 
 @media (prefers-reduced-motion: reduce) {
   .pen-form > * { animation: none !important; }
-  .contact-chip--active { animation: none; }
+  .contact-chip--active,
+  .contact-chip--active:hover { animation: none; }
   .btn-ink:disabled { animation: none !important; }
   .pen-shake { animation: none !important; }
   .field-underline::after { transition: none; }
-  .desk-letter { animation: none !important; }
-  .desk-letter::after { animation: none !important; opacity: 0; }
+  .contact-sealed { animation: none !important; }
+  .contact-door,
+  .contact-door__icon,
+  .contact-door__arrow { transition: none; }
 }
 
 /* ————— the margins — comments on a writing ————— */
