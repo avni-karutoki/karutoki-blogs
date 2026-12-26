@@ -69,7 +69,7 @@ const doorways = [
   { label: "Medium", handle: "@goelavni01", href: "https://medium.com/@goelavni01", Icon: MediumIcon, external: true, arrow: "↗" },
   { label: "Substack", handle: "@karutoki", href: "https://substack.com/@karutoki", Icon: SubstackIcon, external: true, arrow: "↗" },
   { label: "X", handle: "@avnikarutoki", href: "https://x.com/avnikarutoki", Icon: XIcon, external: true, arrow: "↗" },
-  { label: "Email", handle: "karutokiblogs@gmail.com", href: "mailto:karutokiblogs@gmail.com", Icon: MailIcon, external: false, arrow: "→" },
+  { label: "Email", handle: "workavni20@gmail.com", href: "mailto:workavni20@gmail.com", Icon: MailIcon, external: false, arrow: "→" },
 ];
 
 /* a wavy cancellation mark that sits under the postage stamp */

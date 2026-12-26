@@ -163,8 +163,8 @@ export default function Footer() {
           </div>
           <p className="mt-4 font-sans text-xs text-[var(--text-faint)]">
             Prefer email?{" "}
-            <a href="mailto:karutokiblogs@gmail.com" className="ink-link text-[var(--accent)]">
-              karutokiblogs@gmail.com
+            <a href="mailto:workavni20@gmail.com" className="ink-link text-[var(--accent)]">
+              workavni20@gmail.com
             </a>
           </p>
 
