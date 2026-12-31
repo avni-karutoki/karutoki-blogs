@@ -3835,40 +3835,38 @@ html[data-quiet="true"] .marquee-shine {
 
 /* ==================================================================
    The Writing Board — /writings
-   A cream pin-board of taped polaroids, a quiet search shelf on top,
-   and a floating four-shelf category dock at the bottom.
-   Uses light-dark() so the board follows the chosen theme (warm paper
-   by default, midnight paper in dark themes) while keeping its identity.
+   A theme-painted pin-board of taped polaroids, a quiet search shelf on
+   top, and a floating four-shelf category dock at the bottom. Every
+   colour is fed by the active theme's paper, ink and accent tokens, so
+   the board re-dresses itself for each of the seven themes — with that
+   theme's doodle scatter brushed across the desk and its own dock ink.
    ================================================================== */
 
 .writing-desk {
-  /* light paper palette (fallback for browsers without light-dark) */
-  --wd-bg: #f6f1e8;
-  --wd-glow: rgba(255, 253, 247, 0.92);
-  --wd-warm: rgba(232, 217, 196, 0.26);
-  --wd-search: #fffdf9;
-  --wd-search-border: #eae3d8;
-  --wd-text: #2a2520;
-  --wd-soft: #8b847a;
-  --wd-faint: #a39b90;
-  --wd-line: rgba(84, 63, 42, 0.14);
-  --wd-card: #fffdf9;
-  --wd-card-border: rgba(92, 68, 42, 0.13);
+  /* paper, ink, search shelf & polaroid stock — all from the live theme */
+  --wd-bg: var(--bg-primary);
+  --wd-search: var(--bg-card);
+  --wd-search-border: color-mix(in srgb, var(--border-color) 68%, transparent);
+  --wd-text: var(--text-primary);
+  --wd-soft: var(--text-muted);
+  --wd-faint: var(--text-faint);
+  --wd-line: color-mix(in srgb, var(--border-color) 72%, transparent);
+  --wd-card: var(--bg-card);
+  --wd-card-border: var(--border-light);
   --wd-card-shadow:
-    0 1px 1px rgba(63, 45, 30, 0.06),
-    0 10px 22px -12px rgba(63, 45, 30, 0.28),
-    0 22px 36px -28px rgba(63, 45, 30, 0.24);
+    var(--shadow-card),
+    0 2px 4px -2px rgba(0, 0, 0, 0.16);
   --wd-card-shadow-hover:
-    0 2px 2px rgba(63, 45, 30, 0.05),
-    0 18px 30px -14px rgba(63, 45, 30, 0.34),
-    0 30px 46px -28px rgba(63, 45, 30, 0.28);
-  --wd-photo-bg: #ebe4d8;
-  --wd-badge: rgba(24, 21, 27, 0.62);
-  --wd-focus: rgba(143, 66, 107, 0.12);
-  --wd-clear-bg: rgba(143, 66, 107, 0.08);
-  --wd-clear-bg-hover: rgba(143, 66, 107, 0.17);
-  --wd-accent: #8f426b;
-  --wd-empty-photo: #f1ebe1;
+    var(--shadow-card),
+    0 24px 40px -18px rgba(0, 0, 0, 0.28);
+  --wd-photo-bg: var(--bg-secondary);
+  --wd-badge: rgba(18, 15, 24, 0.62);
+  --wd-focus: color-mix(in srgb, var(--accent) 22%, transparent);
+  --wd-clear-bg: color-mix(in srgb, var(--accent) 12%, transparent);
+  --wd-clear-bg-hover: color-mix(in srgb, var(--accent) 22%, transparent);
+  --wd-accent: var(--accent);
+  --wd-accent-strong: var(--accent-strong);
+  --wd-empty-photo: color-mix(in srgb, var(--bg-secondary) 62%, var(--bg-card));
 
   position: relative;
   isolation: isolate;
@@ -3877,42 +3875,12 @@ html[data-quiet="true"] .marquee-shine {
   color: var(--wd-text);
   background-color: var(--wd-bg);
   background-image:
-    radial-gradient(64rem 36rem at 50% -10%, var(--wd-glow), transparent 64%),
-    radial-gradient(38rem 28rem at 6% 42%, var(--wd-warm), transparent 72%),
-    radial-gradient(42rem 30rem at 96% 68%, var(--wd-warm), transparent 72%);
-  background-repeat: no-repeat;
-}
-
-@supports (color: light-dark(#fff, #000)) {
-  .writing-desk {
-    --wd-bg: light-dark(#f6f1e8, #131019);
-    --wd-glow: light-dark(rgba(255, 253, 247, 0.92), rgba(129, 92, 154, 0.16));
-    --wd-warm: light-dark(rgba(232, 217, 196, 0.26), rgba(214, 156, 122, 0.07));
-    --wd-search: light-dark(#fffdf9, #211c29);
-    --wd-search-border: light-dark(#eae3d8, rgba(255, 255, 255, 0.11));
-    --wd-text: light-dark(#2a2520, #f2eadd);
-    --wd-soft: light-dark(#8b847a, #b6abbf);
-    --wd-faint: light-dark(#a39b90, #8e8499);
-    --wd-line: light-dark(rgba(84, 63, 42, 0.14), rgba(255, 255, 255, 0.12));
-    --wd-card: light-dark(#fffdf9, #221d2b);
-    --wd-card-border: light-dark(rgba(92, 68, 42, 0.13), rgba(255, 255, 255, 0.09));
-    --wd-shadow-ink: light-dark(#3f2d1e, #000000);
-    --wd-card-shadow:
-      0 1px 1px color-mix(in srgb, var(--wd-shadow-ink) 6%, transparent),
-      0 10px 22px -12px color-mix(in srgb, var(--wd-shadow-ink) 28%, transparent),
-      0 22px 36px -28px color-mix(in srgb, var(--wd-shadow-ink) 24%, transparent);
-    --wd-card-shadow-hover:
-      0 2px 2px color-mix(in srgb, var(--wd-shadow-ink) 5%, transparent),
-      0 18px 30px -14px color-mix(in srgb, var(--wd-shadow-ink) 34%, transparent),
-      0 30px 46px -28px color-mix(in srgb, var(--wd-shadow-ink) 28%, transparent);
-    --wd-photo-bg: light-dark(#ebe4d8, #17131d);
-    --wd-badge: light-dark(rgba(24, 21, 27, 0.62), rgba(10, 8, 14, 0.74));
-    --wd-focus: light-dark(rgba(143, 66, 107, 0.12), rgba(220, 160, 194, 0.2));
-    --wd-clear-bg: light-dark(rgba(143, 66, 107, 0.08), rgba(220, 160, 194, 0.12));
-    --wd-clear-bg-hover: light-dark(rgba(143, 66, 107, 0.17), rgba(220, 160, 194, 0.22));
-    --wd-accent: light-dark(#8f426b, #dca0c2);
-    --wd-empty-photo: light-dark(#f1ebe1, #191520);
-  }
+    var(--doodles, none),
+    radial-gradient(64rem 36rem at 50% -10%, var(--glow), transparent 64%),
+    radial-gradient(38rem 28rem at 6% 42%, var(--accent-soft), transparent 72%),
+    radial-gradient(42rem 30rem at 96% 68%, var(--accent-soft), transparent 72%);
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+  background-size: var(--doodle-size, 280px) var(--doodle-size, 280px), auto, auto, auto;
 }
 
 .writing-desk :focus-visible {
@@ -3938,8 +3906,8 @@ html[data-quiet="true"] .marquee-shine {
   border: 1px solid var(--wd-search-border);
   background: var(--wd-search);
   box-shadow:
-    0 2px 5px rgba(65, 48, 30, 0.04),
-    0 12px 26px -20px rgba(65, 48, 30, 0.32);
+    0 2px 5px rgba(0, 0, 0, 0.04),
+    0 12px 26px -20px rgba(0, 0, 0, 0.32);
   transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
 }
 
@@ -3947,7 +3915,7 @@ html[data-quiet="true"] .marquee-shine {
   border-color: var(--wd-accent);
   box-shadow:
     0 0 0 4px var(--wd-focus),
-    0 14px 28px -20px rgba(65, 48, 30, 0.36);
+    0 14px 28px -20px rgba(0, 0, 0, 0.36);
 }
 
 .wb-search__icon {
@@ -4461,8 +4429,8 @@ html[data-quiet="true"] .marquee-shine {
   padding: 10px 20px;
   border: 0;
   border-radius: 999px;
-  background: #8f426b;
-  color: #fffaf5;
+  background: var(--wd-accent-strong);
+  color: var(--wd-bg);
   font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   font-size: 11px;
   font-weight: 600;
@@ -4471,12 +4439,134 @@ html[data-quiet="true"] .marquee-shine {
   text-transform: uppercase;
   cursor: pointer;
   transition: transform 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
-  box-shadow: 0 10px 20px -12px rgba(111, 43, 80, 0.7);
+  box-shadow: 0 10px 20px -12px rgba(0, 0, 0, 0.55);
 }
 
 .wb-empty__button:hover {
-  background: #7c355b;
+  background: var(--wd-accent);
   transform: translateY(-2px);
+}
+
+/* — the dock's palette, redressed for every theme — */
+:root,
+[data-theme="cream"] {
+  --wb-nav-bg: #2a221c;
+  --wb-nav-border: rgba(255, 246, 236, 0.1);
+  --wb-nav-text: #d2c2b1;
+  --wb-nav-text-hover: #fff8ee;
+  --wb-nav-hover: rgba(255, 246, 236, 0.08);
+  --wb-nav-active-bg: linear-gradient(135deg, #b27b5a 0%, #8d5e40 100%);
+  --wb-nav-active-text: #fffaf3;
+  --wb-nav-focus: #e4b892;
+  --wb-nav-shadow:
+    0 20px 42px -14px rgba(54, 36, 22, 0.55),
+    0 5px 14px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --wb-nav-active-shadow:
+    0 6px 16px -6px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+[data-theme="coffee"] {
+  --wb-nav-bg: #2c1e15;
+  --wb-nav-border: rgba(255, 240, 222, 0.1);
+  --wb-nav-text: #c9b49e;
+  --wb-nav-text-hover: #fff4e4;
+  --wb-nav-hover: rgba(255, 240, 222, 0.08);
+  --wb-nav-active-bg: linear-gradient(135deg, #a66d45 0%, #7e4f2d 100%);
+  --wb-nav-active-text: #fff8ef;
+  --wb-nav-focus: #e0b68e;
+  --wb-nav-shadow:
+    0 20px 42px -14px rgba(34, 20, 10, 0.58),
+    0 5px 14px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 244, 228, 0.07);
+  --wb-nav-active-shadow:
+    0 6px 16px -6px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+[data-theme="bordeaux"] {
+  --wb-nav-bg: #3b1521;
+  --wb-nav-border: rgba(255, 232, 238, 0.1);
+  --wb-nav-text: #d8b7c1;
+  --wb-nav-text-hover: #fff2f5;
+  --wb-nav-hover: rgba(255, 235, 240, 0.08);
+  --wb-nav-active-bg: linear-gradient(135deg, #b14760 0%, #872b42 100%);
+  --wb-nav-active-text: #fff6f8;
+  --wb-nav-focus: #f0a9bd;
+  --wb-nav-shadow:
+    0 20px 42px -14px rgba(74, 18, 36, 0.55),
+    0 5px 14px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 240, 244, 0.08);
+  --wb-nav-active-shadow:
+    0 6px 16px -6px rgba(50, 8, 20, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+[data-theme="matcha"] {
+  --wb-nav-bg: #202a1b;
+  --wb-nav-border: rgba(240, 248, 230, 0.1);
+  --wb-nav-text: #b5c2ab;
+  --wb-nav-text-hover: #f6fbef;
+  --wb-nav-hover: rgba(240, 248, 230, 0.08);
+  --wb-nav-active-bg: linear-gradient(135deg, #6a8c59 0%, #496b3c 100%);
+  --wb-nav-active-text: #f7fbf2;
+  --wb-nav-focus: #b9d4a5;
+  --wb-nav-shadow:
+    0 20px 42px -14px rgba(26, 42, 20, 0.55),
+    0 5px 14px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(240, 248, 230, 0.07);
+  --wb-nav-active-shadow:
+    0 6px 16px -6px rgba(20, 36, 14, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+[data-theme="moonlit"] {
+  --wb-nav-bg: #201a2b;
+  --wb-nav-border: rgba(239, 231, 218, 0.12);
+  --wb-nav-text: #b6a9bc;
+  --wb-nav-text-hover: #fbf3e8;
+  --wb-nav-hover: rgba(239, 231, 218, 0.08);
+  --wb-nav-active-bg: linear-gradient(135deg, #e0b78c 0%, #c49364 100%);
+  --wb-nav-active-text: #201626;
+  --wb-nav-focus: #f0d6b8;
+  --wb-nav-shadow:
+    0 20px 42px -14px rgba(4, 2, 10, 0.72),
+    0 5px 14px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 244, 228, 0.08);
+  --wb-nav-active-shadow:
+    0 6px 16px -6px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+[data-theme="mulberry"] {
+  --wb-nav-bg: #27101a;
+  --wb-nav-border: rgba(248, 233, 237, 0.12);
+  --wb-nav-text: #c9a8b4;
+  --wb-nav-text-hover: #fff2f6;
+  --wb-nav-hover: rgba(248, 233, 237, 0.08);
+  --wb-nav-active-bg: linear-gradient(135deg, #f0b6cc 0%, #d98eab 100%);
+  --wb-nav-active-text: #37141e;
+  --wb-nav-focus: #f6cedc;
+  --wb-nav-shadow:
+    0 20px 42px -14px rgba(10, 2, 6, 0.72),
+    0 5px 14px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(248, 233, 237, 0.08);
+  --wb-nav-active-shadow:
+    0 6px 16px -6px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36);
+}
+[data-theme="jelly"] {
+  --wb-nav-bg: #171f35;
+  --wb-nav-border: rgba(230, 225, 244, 0.12);
+  --wb-nav-text: #a9b0cc;
+  --wb-nav-text-hover: #f5f1ff;
+  --wb-nav-hover: rgba(230, 225, 244, 0.08);
+  --wb-nav-active-bg: linear-gradient(135deg, #e5b0f2 0%, #bf8be0 100%);
+  --wb-nav-active-text: #13162a;
+  --wb-nav-focus: #f0c2f5;
+  --wb-nav-shadow:
+    0 20px 42px -14px rgba(2, 4, 12, 0.75),
+    0 5px 14px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(230, 235, 255, 0.08);
+  --wb-nav-active-shadow:
+    0 6px 16px -6px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36);
 }
 
 /* — floating four-shelf dock (rendered in a portal on <body>) — */
@@ -4491,12 +4581,9 @@ html[data-quiet="true"] .marquee-shine {
   max-width: calc(100vw - 20px);
   padding: 5px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  background: #1d1e27;
-  box-shadow:
-    0 20px 42px -14px rgba(22, 15, 24, 0.6),
-    0 5px 14px rgba(0, 0, 0, 0.24),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--wb-nav-border);
+  background: var(--wb-nav-bg);
+  box-shadow: var(--wb-nav-shadow);
   transform: translateX(-50%);
   animation: wb-nav-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -4521,7 +4608,7 @@ html[data-quiet="true"] .marquee-shine {
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: #a9adbc;
+  color: var(--wb-nav-text);
   font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   font-size: 12px;
   font-weight: 500;
@@ -4539,8 +4626,8 @@ html[data-quiet="true"] .marquee-shine {
 }
 
 .wb-nav__item:hover {
-  color: #f5f1ea;
-  background: rgba(255, 255, 255, 0.075);
+  color: var(--wb-nav-text-hover);
+  background: var(--wb-nav-hover);
 }
 
 .wb-nav__item:active {
@@ -4548,16 +4635,14 @@ html[data-quiet="true"] .marquee-shine {
 }
 
 .wb-nav__item:focus-visible {
-  outline: 2px solid #f1c4da;
+  outline: 2px solid var(--wb-nav-focus);
   outline-offset: 2px;
 }
 
 .wb-nav__item.is-active {
-  color: #fff;
-  background: linear-gradient(135deg, #994a74 0%, #7d335c 100%);
-  box-shadow:
-    0 6px 16px -6px rgba(0, 0, 0, 0.6),
-    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  color: var(--wb-nav-active-text);
+  background: var(--wb-nav-active-bg);
+  box-shadow: var(--wb-nav-active-shadow);
 }
 
 .wb-nav__item.is-active svg {
