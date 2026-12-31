@@ -6,8 +6,35 @@ export const CATEGORIES: { id: Category; label: string; plural: string }[] = [
   { id: "midnight-talk", label: "Midnight Talk", plural: "Midnight Talks" },
 ];
 
+/** The four shelves of the writing board: everything, then the three categories. */
+export const WRITING_FILTERS = ["all", "poem", "blog", "midnight-talk"] as const;
+export type WritingFilter = (typeof WRITING_FILTERS)[number];
+
+export function isWritingFilter(value: string | undefined | null): value is WritingFilter {
+  return !!value && (WRITING_FILTERS as readonly string[]).includes(value);
+}
+
 export function categoryLabel(c: string): string {
   return CATEGORIES.find((x) => x.id === c)?.label ?? c;
+}
+
+/** One pinned polaroid on the /writings board. */
+export interface BoardPost {
+  id: string;
+  slug: string;
+  title: string;
+  excerpt: string | null;
+  cover_image: string | null;
+  category: Category;
+  reading_time: string | null;
+  created_at: string;
+  tags: string[];
+  likes: number;
+  views: number;
+  /** Pre-formatted on the server so server and browser never disagree. */
+  timeAgo: string;
+  /** Stable position in the full list — drives tape colour, tilt and crop. */
+  seed: number;
 }
 
 export interface Post {
