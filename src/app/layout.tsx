@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Caveat, Cormorant_Garamond, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -17,29 +17,45 @@ import GlowCursorLayer from "@/components/GlowCursorLayer";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import { Analytics } from "@vercel/analytics/next";
 
-/* Calligraphy — HEADINGS ONLY */
-const caveat = Caveat({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
+/* Fonts are self-hosted from ./fonts (latin subsets, variable) instead of
+   fetched from Google Fonts at build time. next/font/google has an open
+   Turbopack regression in Next 16.3.x that intermittently fails Vercel builds
+   with "Module not found: [next]/internal/font/google/*.module.css". */
+
+/* Calligraphy - HEADINGS ONLY */
+const caveat = localFont({
+  src: "./fonts/caveat-latin.woff2",
+  weight: "400 700",
+  style: "normal",
   variable: "--font-caveat",
   display: "swap",
   preload: true,
 });
 
-/* Serif — quotes / excerpts / long-form accents */
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
+/* Serif - quotes / excerpts / long-form accents */
+const cormorant = localFont({
+  src: [
+    {
+      path: "./fonts/cormorant-garamond-latin.woff2",
+      weight: "300 700",
+      style: "normal",
+    },
+    {
+      path: "./fonts/cormorant-garamond-latin-italic.woff2",
+      weight: "300 700",
+      style: "italic",
+    },
+  ],
   variable: "--font-cormorant",
   display: "swap",
   preload: false,
 });
 
-/* Sans — body text & UI */
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+/* Sans - body text & UI */
+const inter = localFont({
+  src: "./fonts/inter-latin.woff2",
+  weight: "400 600",
+  style: "normal",
   variable: "--font-inter",
   display: "swap",
   preload: true,
