@@ -68,143 +68,186 @@ const categoryLinks = [
   { label: "Writings", href: "/writings" },
 ];
 
-function FooterHeading({ children }: { children: React.ReactNode }) {
+function FooterHeading({ children, plain = false }: { children: React.ReactNode; plain?: boolean }) {
   return (
-    <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--accent)]">
+    <p className={`site-footer__heading${plain ? " site-footer__heading--plain" : ""}`}>
       {children}
     </p>
   );
 }
 
-export default function Footer() {
+function FooterNav({
+  label,
+  links,
+  variant,
+}: {
+  label: string;
+  links: { label: string; href: string }[];
+  variant: "explore" | "categories";
+}) {
   return (
-    <footer className="relative mt-24 overflow-hidden border-t border-[var(--border-color)] bg-[var(--bg-card)]/50">
-      {/* quiet ink blooms behind the paper */}
-      <div aria-hidden className="pointer-events-none absolute -left-16 -top-16 h-56 w-56 rounded-full bg-[var(--accent-soft)] opacity-40 blur-3xl" />
-      <div aria-hidden className="pointer-events-none absolute -right-14 top-40 h-44 w-44 rounded-full bg-[var(--accent-soft)] opacity-30 blur-3xl" />
-
-      <div className="relative mx-auto grid max-w-6xl gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_0.8fr_1fr]">
-        {/* Brand */}
-        <div>
-          <Link href="/" className="flex items-center gap-3">
-            <span className="flex h-10 w-10 rotate-45 items-center justify-center border border-[var(--text-heading)]">
-              <span className="-rotate-45 font-script text-sm text-[var(--text-heading)]">K</span>
-            </span>
-            <span>
-              <span className="block font-sans text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--text-heading)]">
-                Karutoki Blogs
+    <nav aria-label={label} className={`site-footer__nav site-footer__nav--${variant}`}>
+      <FooterHeading>{label}</FooterHeading>
+      <ul className="site-footer__links">
+        {links.map((l) => (
+          <li key={l.label}>
+            <Link href={l.href} className="site-footer__link">
+              <span className="site-footer__link-label">{l.label}</span>
+              <span aria-hidden className="site-footer__link-arrow">
+                →
               </span>
-              <span className="block font-script text-2xl leading-tight text-[var(--text-muted)]">
-                Words for the things left unsaid.
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+export default function Footer() {
+  const year = new Date().toLocaleDateString("en-US", { timeZone: "Asia/Kolkata", year: "numeric" });
+
+  return (
+    <footer className="site-footer">
+      {/* quiet ink blooms behind the closing page */}
+      <div aria-hidden className="site-footer__glow site-footer__glow--left" />
+      <div aria-hidden className="site-footer__glow site-footer__glow--right" />
+
+      <div className="site-footer__inner">
+        <div className="site-footer__grid">
+          {/* Brand */}
+          <div className="site-footer__brand">
+            <Link href="/" className="site-footer__brand-lockup">
+              <span className="site-footer__brand-head">
+                <span aria-hidden className="site-footer__seal">
+                  <span className="site-footer__seal-glyph">K</span>
+                </span>
+                <span className="site-footer__wordmark">Karutoki Blogs</span>
               </span>
-            </span>
-          </Link>
-          <p className="mt-4 max-w-xs font-serif text-[0.95rem] leading-relaxed text-[var(--text-muted)]">
-            Poems, stories, and pieces of me, tucked between the lines.
-          </p>
-          <div className="mt-5 flex items-center gap-3">
-            {socials.map(({ label, href, Icon }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={label}
-                title={label}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-color)] text-[var(--text-muted)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent)] hover:text-[var(--accent)]"
-              >
-                <Icon />
-              </a>
-            ))}
-          </div>
-        </div>
-
-        {/* Explore */}
-        <nav aria-label="Explore">
-          <FooterHeading>Explore</FooterHeading>
-          <ul className="mt-4 space-y-2.5 font-sans text-[13px] text-[var(--text-muted)]">
-            {exploreLinks.map((l) => (
-              <li key={l.label}>
-                <Link href={l.href} className="ink-link">
-                  {l.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        {/* Categories */}
-        <nav aria-label="Categories">
-          <FooterHeading>Categories</FooterHeading>
-          <ul className="mt-4 space-y-2.5 font-sans text-[13px] text-[var(--text-muted)]">
-            {categoryLinks.map((l) => (
-              <li key={l.label}>
-                <Link href={l.href} className="ink-link">
-                  {l.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        {/* Letters + contact */}
-        <div>
-          <FooterHeading>Letters, occasionally</FooterHeading>
-          <p className="mt-4 font-serif text-[0.95rem] leading-relaxed text-[var(--text-muted)]">
-            When I write something worth sharing, you&apos;ll be the first to know. Until then, no noise, just the quiet in between.
-          </p>
-          <div className="mt-4 flex flex-wrap gap-3">
-            <Link href="/#newsletter" className="btn-ink">
-              Get letters →
+              <span className="site-footer__tagline">Words for the things left unsaid.</span>
             </Link>
-            <Link href="/contact" className="pill-button font-sans text-xs font-semibold uppercase tracking-[0.16em]">
-              Say hello
-            </Link>
-          </div>
-          <p className="mt-4 font-sans text-xs text-[var(--text-faint)]">
-            Prefer email?{" "}
-            <a href="mailto:workavni20@gmail.com" className="ink-link text-[var(--accent)]">
-              workavni20@gmail.com
-            </a>
-          </p>
+            <p className="site-footer__blurb">
+              Poems, stories, and pieces of me, tucked between the lines.
+            </p>
 
-          {/* the note left under the letters column */}
-          <Reveal>
-            <span className="footer-signature" title="always her — just on new pages">
-              <span className="footer-signature__text font-script text-[1.7rem]">
-                same girl, <span className="footer-signature__em">new chapters</span>
+            <p className="site-footer__micro">Elsewhere</p>
+            <div className="site-footer__socials">
+              {socials.map(({ label, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  title={label}
+                  className="site-footer__social"
+                >
+                  <Icon />
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Explore */}
+          <FooterNav label="Explore" links={exploreLinks} variant="explore" />
+
+          {/* Categories */}
+          <FooterNav label="Categories" links={categoryLinks} variant="categories" />
+
+          {/* Letters + contact — a little note card on the closing page */}
+          <div className="site-footer__letters">
+            <div className="footer-letter">
+              <span aria-hidden className="footer-letter__stamp">
+                <span className="footer-letter__stamp-inner">
+                  <span className="footer-letter__stamp-glyph">K</span>
+                  <span className="footer-letter__stamp-rule" />
+                  <span className="footer-letter__stamp-caption">Karutoki</span>
+                </span>
               </span>
               <svg
                 aria-hidden
-                className="footer-signature__squiggle"
-                viewBox="0 0 150 10"
+                className="footer-letter__postmark"
+                viewBox="0 0 96 40"
                 fill="none"
                 preserveAspectRatio="none"
               >
-                <path
-                  d="M3 7 C 20 2, 34 9, 52 5.5 S 84 3, 104 7 S 136 4, 147 6"
-                  stroke="currentColor"
-                  strokeWidth="1.7"
-                  strokeLinecap="round"
-                  pathLength={100}
-                />
+                <path d="M2 11 C14 3 24 19 36 11 S58 3 70 11 S90 19 100 11" />
+                <path d="M2 20 C14 12 24 28 36 20 S58 12 70 20 S90 28 100 20" />
+                <path d="M2 29 C14 21 24 37 36 29 S58 21 70 29 S90 37 100 29" />
               </svg>
-            </span>
-          </Reveal>
+
+              <FooterHeading plain>Letters, occasionally</FooterHeading>
+              <p className="footer-letter__blurb">
+                When I write something worth sharing, you&apos;ll be the first to know. Until then,
+                no noise, just the quiet in between.
+              </p>
+
+              <div className="footer-letter__actions">
+                <Link href="/#newsletter" className="btn-ink footer-letter__cta">
+                  Get letters
+                  <span aria-hidden className="footer-letter__cta-arrow">
+                    →
+                  </span>
+                </Link>
+                <Link href="/contact" className="footer-letter__hello">
+                  Say hello
+                  <span aria-hidden>↗</span>
+                </Link>
+              </div>
+
+              <div className="footer-letter__fine">
+                <span>Prefer email?</span>
+                <a href="mailto:workavni20@gmail.com" className="ink-link">
+                  workavni20@gmail.com
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
+
+        {/* closing signature */}
+        <Reveal className="site-footer__closing" viewportMargin="0px 0px -20px 0px">
+          <div aria-hidden className="site-footer__closing-rule" />
+          <span className="footer-signature" title="always her — just on new pages">
+            <span className="footer-signature__text font-script">
+              same girl, <span className="footer-signature__em">new chapters</span>
+            </span>
+            <svg
+              aria-hidden
+              className="footer-signature__squiggle"
+              viewBox="0 0 150 10"
+              fill="none"
+              preserveAspectRatio="none"
+            >
+              <path
+                d="M3 7 C 20 2, 34 9, 52 5.5 S 84 3, 104 7 S 136 4, 147 6"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                pathLength={100}
+              />
+            </svg>
+          </span>
+          <div aria-hidden className="site-footer__closing-rule site-footer__closing-rule--right" />
+        </Reveal>
       </div>
 
-      <div className="relative border-t border-[var(--border-color)]">
-        <div className="mx-auto max-w-6xl px-6 py-6 text-center">
-          <p className="font-sans text-xs text-[var(--text-faint)]">
-            Made with love by Avni Goel aka Karutoki ©{" "}
-            {new Date().toLocaleDateString("en-US", { timeZone: "Asia/Kolkata", year: "numeric" })}. All rights
-            reserved.
+      {/* colophon bar */}
+      <div className="site-footer__bar">
+        <div className="site-footer__bar-inner">
+          <p className="site-footer__copy">
+            Made with love by Avni Goel aka Karutoki © {year}. All rights reserved.
           </p>
+          <div aria-hidden className="site-footer__ornament">
+            <Swirl />
+          </div>
+          <div className="site-footer__meta">
+            <a href="#main-content" className="site-footer__meta-link">
+              Back to top
+              <span aria-hidden>↑</span>
+            </a>
+          </div>
         </div>
-      </div>
-      <div className="relative pb-8 text-center">
-        <Swirl className="mx-auto text-[var(--text-faint)]" />
       </div>
     </footer>
   );
