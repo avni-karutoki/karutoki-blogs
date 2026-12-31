@@ -16,8 +16,11 @@ export default function ScrollToTop() {
       requestAnimationFrame(() => {
         const doc = document.documentElement;
         const max = doc.scrollHeight - window.innerHeight;
+        // At the very bottom the footer's own "Back to top" link is available,
+        // so the floating button steps aside instead of doubling it up.
+        const atBottom = max > 0 && max - window.scrollY <= 12;
         setProgress(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0);
-        setVisible(window.scrollY > 300);
+        setVisible(window.scrollY > 300 && !atBottom);
         ticking = false;
       });
     };
